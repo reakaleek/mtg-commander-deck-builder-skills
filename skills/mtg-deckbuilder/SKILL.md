@@ -24,7 +24,7 @@ Nothing pod-specific is hard-coded here.
 - **Never write to a deck file** without the user's explicit OK on the specific swaps. Propose first, then write only the accepted pairs.
 - Present every change as **cut → add**, with: role (from principles §1), reason, and price delta in the table's currency.
 - **User play experience beats stats.** If the user says a card works (e.g. a cost-reduced bomb that looks uncastable on paper), keep it and don't re-argue it. Ask before cutting a card the user hasn't commented on but that looks central to the plan.
-- Only act on what the sources say (principles.md). If you go beyond them, label it as your own opinion.
+- Distinguish sourced targets from the working methodology in principles §8, measured results, and qualitative opinions. Use §8 in every build and review; constraints are hard, targets are diagnostic.
 - Name cards exactly (resolve via Scryfall). Never guess prices, legality or the Game Changer flag.
 
 ## Data helpers (reference by skill name)
@@ -58,14 +58,14 @@ Plain `.txt` lists don't mark the commander, so always pass the commander name. 
 
 ## B. REVIEW / CUTS
 
-1. Load the deck (Archidekt URL → `fetch --out`, or `~/mtg/<deck>.txt`). Read `~/mtg/<deck>.log.md` if it exists, plus memory notes for this deck. **If there is no log, ask about play experience before judging** (1–3 questions, as in C.1): which cards win games or feel strongest, what usually kills or stalls the deck, and how the table treats it (e.g. targeted early). Cards named as winners count as vouched; a recurring complaint is a problem to rank in B.6. A bare "judge freely" doesn't replace these answers.
+1. Load the deck (Archidekt URL → `fetch --out`, or `~/mtg/<deck>.txt`). Read `~/mtg/<deck>.log.md` if it exists, plus memory notes for this deck. **If play experience is missing, invite it** (1–3 questions, as in C.1): which cards win games or feel strongest, what usually kills or stalls the deck, and how the table treats it (e.g. targeted early). Cards named as winners count as vouched; a recurring complaint is a problem to rank in B.6. Do not invent playtest observations or block a requested provisional review on missing answers.
 2. Run `deck-stats` and `prices`. Check budget and GC count first; constraint violations are problems before anything else.
-3. **Identify the plan** before tagging, because it decides what counts as Enabler, Payoff or off-plan. Run `archetype-match` on 3–5 likely slugs (archetypes.md, How to use it). From the commander, the list and that output, state the archetype, log line, steps, commander role and wincons, and name any second package the match shows. Ask the user to confirm or correct it; a playbook or log entry that already states the plan counts as a starting point, not as confirmation.
-4. **Tag every card** (§1 tags, with secondaries) from the full oracle text, never a truncated excerpt (a card's last line is often its engine), one row per card in a table with `Qty | Card | Primary | Secondaries | MV | Hits` columns (Hits: what a Targeted card answers). Get every count from `scripts/role_counts.py`, never by hand. Show the tag table compactly.
-5. **Run the evals** (§7): every row, pass/fail, with the number behind each failure. They cover the §1–3 targets and the §6 traps.
-6. **Name the 3–5 biggest problems**, most impactful first; break ties with §6's most-common order. Each one needs a number (e.g. "Draw 7 vs ≥12") or a failed eval/trap.
-7. **Propose same-role swaps** (§5) that fix those problems: cut → add, role, reason, price delta. Prefer cuts from over-target roles, and adds that fill two roles. **Before cutting a card, check it against the commander's text** and state the interaction in one line (e.g. "pumps the commander's power, which sets its burn"; "none"). A card that multiplies or protects the commander's own engine is central to the plan: ask before cutting it, whatever its tag says.
-8. **Recount after the proposed changes** (eval E13): show before → after for each role, the curve, the land formula (`land_formula`, from avgMV and `cheap_mana_draw_mv_le_2`; cutting cheap ramp raises it) and the total price, and re-run any eval that failed. Take the numbers from `role_counts.py` with `--cut`/`--add`. Then stop and wait for the user's OK.
+3. **Identify the plan** before tagging, because it decides what counts as Enabler, Payoff or off-plan. Run `archetype-match` on 3–5 likely slugs (archetypes.md, How to use it). From the commander, the list and that output, state the archetype, log line, steps, commander role and wincons, and name any second package the match shows. Map the engines, true win condition and dependencies (§8a). Invite correction; proceed provisionally if confirmation is unavailable, and record assumptions.
+4. **Tag every card** (§1 tags, with secondaries) from the full oracle text, never a truncated excerpt (a card's last line is often its engine), one row per card in a table with `Qty | Card | Primary | Secondaries | MV | Hits` columns (Hits: what a Targeted card answers). Get every count from `scripts/role_counts.py`, never by hand. Keep the tag table available; lead with the plan and findings. Record effective costs separately from MV (§8b).
+5. **Run the evals** (§7) and engine checks (§8): show evidence and status for each row, plus turn mapping, availability versus castability, and failure scenarios. Never present unrun checks as passes.
+6. **Name the 3–5 biggest problems**, most impactful first; break ties with §6's most-common order. Rank by bottleneck impact and evidence (§8c), not template deviation alone. Each needs a measured number, concrete interaction, failed eval or clearly labeled hypothesis.
+7. **Propose swap packages** (§5, §8d) that fix those problems: cut → add, role, reason, price delta. Prefer same-role swaps and role compression; justify cross-role trades with remaining coverage and marginal value (§8c–d). **Before cutting a card, check it against the commander's text** and state the interaction in one line (e.g. "pumps the commander's power, which sets its burn"; "none"). A card that multiplies or protects the commander's own engine is central to the plan: ask before cutting it, whatever its tag says.
+8. **Recount after the proposed changes** (eval E13): show before → after for each role, the curve, the land formula (`land_formula`, from avgMV and `cheap_mana_draw_mv_le_2`; cutting cheap ramp raises it) and the total price on the agreed basis (including cuts, missing prices and coverage), and re-run failed and affected evals. Compare bottleneck metrics, not just role counts (§8d). Take the numbers from `role_counts.py` with `--cut`/`--add`. Then stop and wait for the user's OK.
 
 ## B+. DEEP REVIEW (opt-in)
 
@@ -92,4 +92,4 @@ Log file: `~/mtg/<deck>.log.md`, append-only. Create it with a `# <Deck> playtes
 
 ## Output style
 
-Lead with the problems and proposals, not a full card dump. Keep tables compact. Cite principles.md sections (e.g. "§5 non-stacking") rather than restating them.
+Lead with the actual plan, strengths, bottlenecks and proposals, not a full card dump. Separate verified results, estimates and untested assumptions. Keep tables compact. Cite principles.md sections (e.g. "§5 non-stacking") rather than restating them.
