@@ -1,11 +1,11 @@
 ---
 name: mtg-deckbuilder
-description: "Build, review/cut, and playtest-tune Commander (EDH) decks by role counts, curve, and a land formula. Use when the user wants to build a new EDH deck, review or trim an existing list (Archidekt URL or ~/mtg/<deck>.txt), run a deep multi-lens review, pick cuts or swaps, or report how games with a deck went."
+description: "Build, review, trim or playtest-tune an entire Commander (EDH) deck. Use for whole-deck construction, diagnosis, deep review or game reports. For a specific card, cut, or role upgrade in an existing deck, use rk-mtg-card-swap instead; a deck URL alone is retrieval, not a review."
 ---
 
 # MTG Deckbuilder
 
-Every number lives in [principles.md](principles.md). Read it before any workflow and cite it; don't restate targets from memory. Archetype-specific parts, floors and weak points live in [archetypes.md](archetypes.md).
+[principles.md](principles.md) is the source for role targets and methodology. Read its introduction and the sections cited by the current step, not the entire file upfront. Build and full review eventually cover §7–8; playtest logging needs no theory until a pattern warrants analysis. Read only the relevant archetype blocks in [archetypes.md](archetypes.md). Cite the sections actually used.
 
 ## Always first: table constraints
 
@@ -21,6 +21,8 @@ Before building or judging anything, establish the table rules. Check memory fir
 Nothing pod-specific is hard-coded here.
 
 ## Ground rules
+
+Apply in order: (1) format legality, agreed hard constraints and write permissions; (2) explicit user decisions and protected cards; (3) verified evidence and legal interactions; (4) improvement of the diagnosed bottleneck; (5) diagnostic targets and preferences. Missing evidence is unknown, not a pass. A documented heuristic exception cannot waive a hard constraint. If constraints conflict, report the conflict rather than silently relaxing one.
 
 - **Never write to a deck file** without the user's explicit OK on the specific swaps. Propose first, then write only the accepted pairs.
 - Present every change as **cut → add**, with: role (from principles §1), reason, and price delta in the table's currency.
@@ -44,7 +46,7 @@ Nothing pod-specific is hard-coded here.
 | Hand / screw-flood sanity (optional) | `rk-mtg-goldfish` | `stats <file> --types <json>` |
 | Role counts, curve, land-formula inputs, recount after swaps | this skill | `scripts/role_counts.py <tags.md> --commander <name> [--cut … --add …]` |
 
-Plain `.txt` lists don't mark the commander, so always pass the commander name. If a helper is unavailable, say so and continue: tag from oracle text you can still get, ask the user for prices, or skip the optional checks and note what wasn't verified.
+Plain `.txt` lists don't mark the commander, so always pass the commander name. If a helper is unavailable, use only its documented fallback if any; otherwise disclose missing evidence and mark affected checks unknown. Continue provisionally when possible; do not certify an unverified hard constraint.
 
 ## Card selection handoff
 
@@ -57,8 +59,8 @@ Use `rk-mtg-card-swap` for targeted discovery, fit checks and swap packages in b
 3. **Fill the skeleton by role** (§1) using EDHREC theme pages and the archetype's `tag` page, not the blended average deck (§6.1). Cover every part in the archetype's block. Prefer cards that fill two roles. Fill the plan as enablers > payoffs > enhancers. Use the card-swap discovery and dependency checks as the skeleton develops.
 4. **Shape the curve** (§2) to the plan, and match ramp to the commander's MV (§5).
 5. **Lands** via the formula (§3): run `deck-stats`, compute avgMV and the cheap count, show the arithmetic, round up. Then build the mana base per §3a and size colors with §3b (show the arithmetic): colored sources (untapped for turn-1 plays), tapped-land budget, basics for every fetch effect.
-6. **Check constraints**: total price, Game Changer count, Spellbook combos against the combo rules, bracket estimate. Fix violations with same-role swaps.
-7. **Run the evals** (§7) on the draft and fix failures with same-role swaps. Offer an `rk-mtg-goldfish` mana check before the user buys anything.
+6. **Check constraints**: total price, Game Changer count, Spellbook combos against the combo rules, bracket estimate. Fix violations with justified swaps, preferring same-role changes.
+7. **Run the evals** (§7) on the draft and address failures with justified swaps or document heuristic exceptions. Offer an `rk-mtg-goldfish` mana check before the user buys anything.
 8. Show the list grouped by role, with counts vs. targets. After the user's OK, write an Archidekt-importable list (`1 Card Name` lines only) to `~/mtg/<deck>.txt` via `rk-mtg-scryfall write-deck`.
 
 ## B. REVIEW / CUTS
@@ -92,7 +94,7 @@ Log file: `~/mtg/<deck>.log.md`, append-only. Create it with a `# <Deck> playtes
    ```
 3. **Read the whole log** before suggesting anything. Tally recurring problems and cards across entries, and show the tally.
 4. **Act only on patterns**: a problem in 2+ games, or a card that disappointed repeatedly. A single flop is not a cut unless the user says so. When nothing is a pattern yet, say "no change yet" and what to watch for next game.
-5. Map each pattern to a role with §7's symptom table (e.g. "ran out of gas" → Draw, "no answers" → Targeted/Mass, "screw" → lands/ramp, recomputed with §3). Propose same-role swaps as in B.7–8.
+5. Map each pattern to a role with §7's symptom table (e.g. "ran out of gas" → Draw, "no answers" → Targeted/Mass, "screw" → lands/ramp, recomputed with §3). Propose justified swaps as in B.7–8.
 6. After the user decides, update **that entry's** `Changes made:` line with the accepted swaps (the only edit allowed to an existing entry). Then write the accepted swaps to the deck file.
 
 ## Output style

@@ -2,7 +2,7 @@
 """Count roles, curve and land-formula inputs from a deckbuilder tag table.
 
 The tag table is Markdown with a header row naming its columns. Required:
-Card, Primary. Optional: Qty, Secondaries, MV, Hits, Note. One row per card;
+Card, Primary; MV required for nonlands. Optional: Qty (default 1 if column absent), Secondaries, Hits, Note. One row per card;
 the commander row is excluded with --commander. A spell // land MDFC is a
 row whose Secondaries include "Land". Hits (Targeted cards only) is one of
 creature, artifact-enchantment, flexible, land, graveyard.
@@ -41,28 +41,40 @@ def split_tags(cell: str) -> list[str]:
     out = []
     for part in cell.replace(";", ",").split(","):
         word = part.strip().split(" ", 1)[0].strip("()")
-        if word in TAGS:
-            out.append(word)
+        if not word or word in {"-", "—", "–", "none", "None"}:
+            continue
+        if word not in TAGS:
+            raise ValueError(f"unknown role tag: {word!r}")
+        out.append(word)
     return out
 
 
 def parse_mv(cell: str) -> int | None:
-    digits = "".join(ch for ch in cell.split(" ", 1)[0] if ch.isdigit())
-    return int(digits) if digits else None
+    cell = cell.strip()
+    if cell in {"", "-", "—", "–"}:
+        return None
+    if not cell.isascii() or not cell.isdecimal():
+        raise ValueError(f"invalid mana value: {cell!r}")
+    return int(cell)
 
 
 def row_from(cells: dict[str, str]) -> dict[str, Any] | None:
     name = cells.get("card", "").strip()
     primary = split_tags(cells.get("primary", ""))
-    if not name or not primary:
-        return None
-    qty_cell = cells.get("qty", "").strip()
+    if not name or len(primary) != 1:
+        raise ValueError("each row needs a card and exactly one primary role")
+    qty_cell = cells.get("qty", "1").strip()
+    if not qty_cell.isascii() or not qty_cell.isdecimal() or int(qty_cell) < 1:
+        raise ValueError(f"{name}: invalid quantity {qty_cell!r}")
+    mv = parse_mv(cells.get("mv", ""))
+    if mv is None and primary[0] != "Land":
+        raise ValueError(f"{name}: missing mana value for nonland card")
     return {
         "name": name,
-        "qty": int(qty_cell) if qty_cell.isdigit() else 1,
+        "qty": int(qty_cell),
         "primary": primary[0],
         "secondaries": [t for t in split_tags(cells.get("secondaries", "")) if t != primary[0]],
-        "mv": parse_mv(cells.get("mv", "")),
+        "mv": mv,
         "hits": cells.get("hits", "").strip().lower() or None,
     }
 
@@ -78,17 +90,33 @@ def parse_table(text: str) -> list[dict[str, Any]]:
         cells = [c.strip() for c in line.strip("|").split("|")]
         if header is None:
             header = [c.lower() for c in cells]
+            if not {"card", "primary"} <= set(header) or len(header) != len(set(header)):
+                raise ValueError("expected unique tag table headers including Card and Primary")
             continue
         if set("".join(cells)) <= set("-: "):
             continue
+        if len(cells) != len(header):
+            raise ValueError(f"wrong number of columns: {line}")
         row = row_from(dict(zip(header, cells)))
         if row:
             rows.append(row)
+    check_unique(rows)
     return rows
 
 
+def check_unique(rows: list[dict[str, Any]]) -> None:
+    seen: set[str] = set()
+    for row in rows:
+        key = front(row["name"])
+        if key in seen:
+            raise ValueError(f"duplicate card row: {row['name']}")
+        seen.add(key)
+
+
 def parse_add(spec: str) -> dict[str, Any]:
-    parts = (spec.split("|") + [""] * 5)[:5]
+    parts = spec.split("|")
+    if len(parts) != 5:
+        raise ValueError(f"bad --add {spec!r}: need Name|Primary|Secondaries|MV|Hits")
     row = row_from(dict(zip(("card", "primary", "secondaries", "mv", "hits"), parts)))
     if not row:
         raise SystemExit(f"bad --add {spec!r}: need Name|Primary|Secondaries|MV|Hits")
@@ -178,7 +206,11 @@ def main() -> int:
     args = ap.parse_args()
 
     skip = {front(n) for n in args.commander}
-    rows = [r for r in parse_table(Path(args.tags).read_text(encoding="utf-8")) if front(r["name"]) not in skip]
+    all_rows = parse_table(Path(args.tags).read_text(encoding="utf-8"))
+    missing_commanders = skip - {front(r["name"]) for r in all_rows}
+    if missing_commanders:
+        raise ValueError(f"commander missing from tag table: {sorted(missing_commanders)}")
+    rows = [r for r in all_rows if front(r["name"]) not in skip]
     if not rows:
         print("No tag rows parsed; need a header row with Card and Primary", file=sys.stderr)
         return 1
@@ -200,7 +232,13 @@ def main() -> int:
         print(f"--cut not in table: {', '.join(missing)}", file=sys.stderr)
         return 1
     cuts = {front(c) for c in args.cut}
-    after_rows = [r for r in rows if front(r["name"]) not in cuts] + [parse_add(a) for a in args.add]
+    if len(cuts) != len(args.cut):
+        raise ValueError("duplicate cuts")
+    adds = [parse_add(a) for a in args.add]
+    if any(front(a["name"]) in skip for a in adds):
+        raise ValueError("cannot add a commander to the library")
+    after_rows = [r for r in rows if front(r["name"]) not in cuts] + adds
+    check_unique(after_rows)
     after = summarize(after_rows, mythic)
     json.dump({"before": before, "after": after, "delta": delta(before, after)}, sys.stdout, indent=2)
     sys.stdout.write("\n")
@@ -208,4 +246,8 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except ValueError as exc:
+        print(f"Invalid tag table or swap: {exc}", file=sys.stderr)
+        sys.exit(1)

@@ -2,7 +2,7 @@
 
 Eight Agent Skills for building, reviewing, piloting, and goldfishing Commander decks. Archidekt text is the list format. Install the whole repo. The Skills CLI does not resolve skill-to-skill dependencies, so installing only a high-level skill is incomplete.
 
-The repository is private. GitHub auth is required.
+The repository is public. GitHub auth may be needed for private forks.
 
 ```bash
 npx skills add reakaleek/mtg-commander-deck-builder-skills
@@ -17,7 +17,7 @@ Talk to the agent in plain language. The skill descriptions decide which skill s
 
 ### Build, review, or tune a deck
 
-Ask to build an EDH deck, review or trim a list, pick cuts, or tell it how a game went. `mtg-deckbuilder` should start.
+Ask to build an EDH deck, review or trim an entire list, or tell it how a game went. For a specific card or role upgrade, use the card-swap skill. `mtg-deckbuilder` should start.
 
 The skill is grounded in a fixed set of sources: three Command Zone episodes, one Commander Challenge video, TCGplayer's land-count regression, and Draftsim's mana-curve guide. Every target number (role counts, curve, land formula) lives in its single reference file, `principles.md`; archetype-specific parts, floors and weak points (tokens, aristocrats, Voltron, aikido and others) live in `archetypes.md`, drawn from Draftsim's archetype list and live EDHREC tag pages. The targets are starting points; your play experience outranks them.
 
@@ -57,7 +57,7 @@ This skill does not know Oracle text, mana costs, or legality on its own. It onl
 
 ### Look up cards, prices, EDHREC pages, an Archidekt URL, or combos
 
-Ask about a card, a search, a price, or an Archidekt parse. `rk-mtg-scryfall` should start.
+Ask for raw card data, a search, a price, or parsing a pasted Archidekt export. `rk-mtg-scryfall` should start.
 
 Ask what people play with a commander, inclusion, or high synergy. `rk-mtg-edhrec` should start.
 
