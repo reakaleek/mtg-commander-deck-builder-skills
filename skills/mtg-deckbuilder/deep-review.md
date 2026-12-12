@@ -6,7 +6,7 @@ Every number still lives in [principles.md](principles.md). The briefs below cit
 
 ## 1. Packet (orchestrator, before fan-out)
 
-Run B.1–B.4 as usual, including the user's confirmation of the plan in B.3. Tag every card **once**, here: all lenses work from the same counts. Then check E1 (constraints) yourself.
+Run B.1–B.4 as usual, including the confirmed or explicitly provisional plan in B.3. Tag every card **once**, here: all lenses work from the same counts. Then check E1 (constraints) yourself.
 
 Write the packet to a `deep-review/` folder in the session scratchpad (or a temp folder if there is none):
 
@@ -19,11 +19,11 @@ Write the packet to a `deep-review/` folder in the session scratchpad (or a temp
 | `tags.md` | the B.4 tag table: one row per card, lands and basics included (`Qty` for basics), columns `Qty \| Card \| Primary \| Secondaries \| MV \| Hits` |
 | `counts.json` | `scripts/role_counts.py tags.md --commander <name> --stats stats.json`. Every count in the packet comes from here; don't sum by hand. Its `avg_mv_nonland_excl_mdfc` is the §3 avgMV (deck-stats' average includes the commander and MDFCs), and `land_formula` is the §3 result |
 | `archetype.json` | the B.3 `rk-mtg-edhrec archetype-match` output |
-| `context.md` | the commander and its full oracle text; the B.1 play-experience answers (cards that win games, what kills the deck, how the table treats it); the plan as the user confirmed it in B.3 (archetype or hybrid, log line, steps, commander role, early/late-weak guess); table rules from `~/mtg/AGENTS.md`; this deck's notes (vouched and disliked cards); any conflict between sources of table rules (e.g. a playbook header vs the rules file), keeping the user's rules file and flagging the rest; E1 result and any violation; the full `~/mtg/<deck>.log.md` if it exists |
+| `context.md` | the commander and its full oracle text; the B.1 play-experience answers (cards that win games, what kills the deck, how the table treats it); the confirmed or provisional plan from B.3 (archetype or hybrid, log line, steps, commander role, early/late-weak guess); table rules from `~/mtg/AGENTS.md`; this deck's notes (vouched and disliked cards); any conflict between sources of table rules (e.g. a playbook header vs the rules file), keeping the user's rules file and flagging the rest; E1 result and any violation; the full `~/mtg/<deck>.log.md` if it exists |
 
 ## 2. Fan-out
 
-Spawn all four lenses **in one message** so they run in parallel. Give each one the shared preamble, its own brief, and the absolute paths of the packet, `principles.md`, `archetypes.md` and `scripts/role_counts.py`. Each eval has exactly one owner; the orchestrator keeps E1 and E13.
+Spawn all four lenses **in one message** so they run in parallel. Give each one the shared preamble, its own brief, and the absolute paths of the packet, `principles.md`, `archetypes.md` and `scripts/role_counts.py`. Each eval has exactly one owner; the orchestrator keeps E1 and E13. Include §8 engine checks: mana owns effective cost and turn mapping; plan owns engine map and marginal value; vegetables owns role compression and coverage; opponent owns floor/ceiling under disruption. The orchestrator owns bottleneck ranking and package economics.
 
 | Lens | Reads | Owns |
 |---|---|---|
@@ -55,7 +55,7 @@ Rules:
   never guess names, prices or the Game Changer flag.
 
 Return exactly these sections, in Markdown:
-1. Evals: table `# | pass/fail | number behind it` for every eval you own.
+1. Evals: table `# | status | evidence or missing data` for every eval you own.
 2. Problems: claim · number · eval · severity (3 = costs games, 1 = polish).
 3. Cut candidates: card · role · why · interaction with the commander's text (one line,
    or "none"). A card that multiplies or protects the commander's engine is not a cut
@@ -72,7 +72,7 @@ Your lens: mana and curve. Read §2, §3, §3a, §3b. Own E9, E10, E11, E17, E18
 Show the land-formula arithmetic (avgMV, cheap, MDFC credit) and the §3b source math
 for each color's most demanding card, partial credits applied. For E10, run at least
 3 goldfish games with rk-mtg-goldfish, or say they weren't run. Flag any tapped land
-without a named upside.
+without a named upside. Apply §8b; distinguish land availability from actual colored castability and compare legal accelerated and fallback sequences.
 ```
 
 ### Vegetables & interaction
@@ -82,7 +82,7 @@ Your lens: the vegetables and the disruption package. Read §1, §1a. Own E6, E7
 E16, E24, E25, E26, E27. Classify the deck early-weak, late-weak or both from the plan
 steps in context.md before judging timing. Show the Targeted split by what it hits,
 after §1a's shifts for Mass coverage, goad and creature count. Name the permanent
-types that stop this deck's plan and how many answers each has.
+types that stop this deck's plan and how many answers each has. Check mutually exclusive roles and the resource investment protected (§8c).
 ```
 
 ### Plan & synergy
@@ -95,7 +95,7 @@ count as enhancers). For E28, count each part the archetype block lists against 
 parts rule, check its floors, and its contention themes and weak points. List
 non-stacking effects with copy counts. Name any payoff groups in contention and any
 off-plan package, using the `exclusive` cards in archetype.json as evidence after
-reading them. For each cut candidate, say which same-role card would replace it (§5);
+reading them. Apply §8a and §8c: map indirect interactions and compare marginal resource conversion, including temporary buffs and alternate costs. For each cut candidate, identify a replacement or justified cross-role trade (§5, §8d);
 for a missing part, find adds with rk-mtg-edhrec `tag <slug> --colors <deck colors>
 --exclude <deck.txt>` and check each against the commander's text.
 ```
@@ -112,20 +112,20 @@ control with wipes, and a value engine or combo deck. For each, say:
 - which of this deck's cards it answers first, and why that card;
 - the common hate piece or wipe that hurts most, and what this deck has left after it.
   Start from the "Weak to" line of the deck's archetypes.md block.
-Every finding maps to an eval number or a §7 symptom row. No free-floating opinions.
+Test floor and ceiling after commander removal and after a wipe (§8c). Every finding maps to an eval number, §7 symptom row or §8 check. No free-floating opinions.
 ```
 
 ## 3. Merge (orchestrator)
 
 1. Assemble one 28-row eval table: your E1, the lenses' rows, E13 pending. If a lens skipped an owned row, run it yourself.
 2. Resolve disputed tags. If one changes a count, recheck the rows that depend on it yourself.
-3. Dedupe problems across lenses and rank the top 3–5 as in B.6: impact first, then §6's most-common order. A problem raised by two lenses usually outranks one raised by one.
+3. Dedupe problems across lenses and rank the top 3–5 as in B.6: impact first, then §6's most-common order. Agreement is supporting evidence, not a substitute for impact or frequency. Rank the actual bottleneck using §8c.
 4. **Resolve conflicts** before building swaps:
    - A card any lens lists as "Central to the plan" (it multiplies or protects the commander's engine) is not cut, even if another lens names it; ask the user if you still think it should go.
    - A card one lens cuts and another counts on (e.g. a 5-drop that is one of two enchantment answers): keep it, or replace it with one card that fills both roles (§5).
    - Two lenses wanting the same slot: the higher-severity problem gets it.
    - An add that breaks another lens's eval (curve, colors, budget): drop it or find one that doesn't.
-5. Build swaps per B.7: cut → add, reason, price delta. A swap is same-role, or moves a slot from an over-target role to an under-target one (B.7). A cut from a role that is already under target needs a named eval reason (e.g. E17 for a hard-cast 6-drop) and is shown to the user as a conflict.
+5. Build swaps per B.7: cut → add, reason, price delta. Prefer same-role swaps; a cross-role trade must meet §8d, even when both roles are near their targets. A cut from a role that is already under target needs a named eval reason (e.g. E17 for a hard-cast 6-drop) and is shown to the user as a conflict.
 6. Recount with `role_counts.py --cut … --add …` and put its before → after numbers in the swap set you hand the verifier.
 
 ## 4. Verify
@@ -141,10 +141,11 @@ and <principles.md>. Apply these swaps: <cut → add list>.
   Changer count against context.md.
 - Re-run every eval in <failed evals> and every eval that touches a changed card.
 - Check no swap cuts a vouched card or adds a disliked one, and each is same-role (§5)
-  or moves a slot from an over-target role to an under-target one (B.7).
+  or meets the cross-role criteria in §8d.
 - For every cut, read the card's oracle text against the commander's: flag any cut that
   multiplies or protects the commander's engine (pumps its power, adds counters, copies
   its triggers, protects it) unless the swap set names that interaction and the user's OK.
+Check the effective costs, turn sequences, engine dependencies, bottleneck comparison and net price on a consistent basis (§8). Flag unsupported simulation claims or incomplete budget coverage.
 Don't write any file. Return only discrepancies: what you expected, what the swap set
 claims, and the number. Return "No discrepancies" if there are none.
 ```
