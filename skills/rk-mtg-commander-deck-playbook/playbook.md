@@ -19,8 +19,7 @@ Keep or mulligan from those roles, not from a generic hand recipe.
 
 Describe early, middle, and late play as setup, conversion, and close.
 
-Do not assign those stages to numbered turns. Commander timing lives in the
-next section; do not repeat it here.
+Derive turn milestones from the actual deck rather than prescribing generic targets. Show an accelerated line and a fallback line, with colored mana, setup costs, protection mana and prerequisites. Commander timing lives in the next section; do not repeat it here.
 
 ## Commander timing
 
@@ -42,8 +41,7 @@ another piece, or convert?
 
 Group pieces that work together.
 
-Explain how their Oracle texts interact. Separate a locked line from a nice
-overlap.
+Explain how their Oracle texts interact. Map the resources each piece produces or converts, including feedback loops, conditional discounts and indirect amplifiers. Separate a locked line from a nice overlap.
 
 ## Combo and win lines
 
@@ -57,7 +55,7 @@ Tutors only appear in a line if the deck contains the cards they would find.
 ## Closing math
 
 For each win line, what a lethal turn needs against three opponents at 40
-life. Say the damage, drain, or mill required, and which pieces supply it.
+life. Say the damage, drain, or mill required, and which pieces supply it. For repeated effects, show ordered trigger resolution and cumulative output, distinguishing setup from execution costs. Account for each opponent separately when effects differ. Label the board-state assumptions.
 
 ## Interaction discipline
 
