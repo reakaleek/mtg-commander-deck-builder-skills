@@ -14,6 +14,7 @@ Before building or judging anything, establish the table rules. Check memory fir
 - Game Changer limit
 - budget cap: currency, pricing rule (e.g. cheapest print), approved exceptions
 - combo rules (infinite? 2-card?)
+- pilot preferences (e.g. clever sequencing, finite interactions) and any custom valuation formula
 - pod meta (what opponents play, how much removal and how many wipes)
 - deck-specific notes: cards the user has vouched for, cards they dislike
 
@@ -45,11 +46,15 @@ Nothing pod-specific is hard-coded here.
 
 Plain `.txt` lists don't mark the commander, so always pass the commander name. If a helper is unavailable, say so and continue: tag from oracle text you can still get, ask the user for prices, or skip the optional checks and note what wasn't verified.
 
+## Card selection handoff
+
+Use `rk-mtg-card-swap` for targeted discovery, fit checks and swap packages in builds, reviews and playtest tuning. Pass the plan, list, full Oracle evidence, role counts, constraints, observed failures and review ledger. Use its dependency-analysis.md methodology to diagnose trigger concentration and shared failure states before selecting candidates. Keep the deckbuilder's final evals and approval gate. If the skill is missing, disclose reduced checks and perform the same analysis inline.
+
 ## A. BUILD
 
 1. Ask for the commander and the table constraints (above).
 2. **Define the plan** (principles §4): the archetype or a declared hybrid (archetypes.md), a log line, 2–3 steps, the commander's role, and the wincon(s). Confirm it with the user before filling slots.
-3. **Fill the skeleton by role** (§1) using EDHREC theme pages and the archetype's `tag` page, not the blended average deck (§6.1). Cover every part in the archetype's block. Prefer cards that fill two roles. Fill the plan as enablers > payoffs > enhancers.
+3. **Fill the skeleton by role** (§1) using EDHREC theme pages and the archetype's `tag` page, not the blended average deck (§6.1). Cover every part in the archetype's block. Prefer cards that fill two roles. Fill the plan as enablers > payoffs > enhancers. Use the card-swap discovery and dependency checks as the skeleton develops.
 4. **Shape the curve** (§2) to the plan, and match ramp to the commander's MV (§5).
 5. **Lands** via the formula (§3): run `deck-stats`, compute avgMV and the cheap count, show the arithmetic, round up. Then build the mana base per §3a and size colors with §3b (show the arithmetic): colored sources (untapped for turn-1 plays), tapped-land budget, basics for every fetch effect.
 6. **Check constraints**: total price, Game Changer count, Spellbook combos against the combo rules, bracket estimate. Fix violations with same-role swaps.
@@ -62,10 +67,10 @@ Plain `.txt` lists don't mark the commander, so always pass the commander name. 
 2. Run `deck-stats` and `prices`. Check budget and GC count first; constraint violations are problems before anything else.
 3. **Identify the plan** before tagging, because it decides what counts as Enabler, Payoff or off-plan. Run `archetype-match` on 3–5 likely slugs (archetypes.md, How to use it). From the commander, the list and that output, state the archetype, log line, steps, commander role and wincons, and name any second package the match shows. Map the engines, true win condition and dependencies (§8a). Invite correction; proceed provisionally if confirmation is unavailable, and record assumptions.
 4. **Tag every card** (§1 tags, with secondaries) from the full oracle text, never a truncated excerpt (a card's last line is often its engine), one row per card in a table with `Qty | Card | Primary | Secondaries | MV | Hits` columns (Hits: what a Targeted card answers). Get every count from `scripts/role_counts.py`, never by hand. Keep the tag table available; lead with the plan and findings. Record effective costs separately from MV (§8b).
-5. **Run the evals** (§7) and engine checks (§8): show evidence and status for each row, plus turn mapping, availability versus castability, and failure scenarios. Never present unrun checks as passes.
+5. **Run the evals** (§7) and engine checks (§8): show evidence and status for each row, plus turn mapping, availability versus castability, and failure scenarios, including trigger and dependency concentration for affected roles. Never present unrun checks as passes.
 6. **Name the 3–5 biggest problems**, most impactful first; break ties with §6's most-common order. Rank by bottleneck impact and evidence (§8c), not template deviation alone. Each needs a measured number, concrete interaction, failed eval or clearly labeled hypothesis.
-7. **Propose swap packages** (§5, §8d) that fix those problems: cut → add, role, reason, price delta. Prefer same-role swaps and role compression; justify cross-role trades with remaining coverage and marginal value (§8c–d). **Before cutting a card, check it against the commander's text** and state the interaction in one line (e.g. "pumps the commander's power, which sets its burn"; "none"). A card that multiplies or protects the commander's own engine is central to the plan: ask before cutting it, whatever its tag says.
-8. **Recount after the proposed changes** (eval E13): show before → after for each role, the curve, the land formula (`land_formula`, from avgMV and `cheap_mana_draw_mv_le_2`; cutting cheap ramp raises it) and the total price on the agreed basis (including cuts, missing prices and coverage), and re-run failed and affected evals. Compare bottleneck metrics, not just role counts (§8d). Take the numbers from `role_counts.py` with `--cut`/`--add`. Then stop and wait for the user's OK.
+7. **Propose swap packages** (§5, §8d) via `rk-mtg-card-swap` that fix those problems: cut → add, role, reason, price delta. Prefer same-role swaps and role compression; justify cross-role trades with remaining coverage and marginal value (§8c–d). **Before cutting a card, check it against the commander's text** and state the interaction in one line (e.g. "pumps the commander's power, which sets its burn"; "none"). A card that multiplies or protects the commander's own engine is central to the plan: ask before cutting it, whatever its tag says.
+8. **Recount after the proposed changes** (eval E13): show before → after for each role, the curve, the land formula (`land_formula`, from avgMV and `cheap_mana_draw_mv_le_2`; cutting cheap ramp raises it) and the total price on the agreed basis (including cuts, missing prices and coverage), and re-run failed and affected evals. Recheck the merged package's combos, anti-synergies, dependency coverage and user-defined valuation. Compare bottleneck metrics, not just role counts (§8d). Take the numbers from `role_counts.py` with `--cut`/`--add`. Then stop and wait for the user's OK.
 
 ## B+. DEEP REVIEW (opt-in)
 

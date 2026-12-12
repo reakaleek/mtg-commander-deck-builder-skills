@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SKILLS = ROOT / "skills"
 
 REQUIRED = {
+    "rk-mtg-card-swap": ("SKILL.md", "discovery.md", "dependency-analysis.md", "evaluation.md", "swaps.md", "examples.md"),
     "rk-mtg-commander-deck-playbook": ("SKILL.md", "playbook.md"),
     "rk-mtg-scryfall": ("SKILL.md", "syntax.md", "finding-cards.md", "scripts/scryfall.py"),
     "rk-mtg-edhrec": ("SKILL.md", "scripts/edhrec.py"),
@@ -153,6 +154,7 @@ def main() -> int:
             if len(text.splitlines()) > DECKBUILDER_MAX_SKILL_LINES:
                 fail(errors, f"mtg-deckbuilder/SKILL.md exceeds {DECKBUILDER_MAX_SKILL_LINES} lines")
             for helper in (
+                "rk-mtg-card-swap",
                 "rk-mtg-archidekt",
                 "rk-mtg-scryfall",
                 "rk-mtg-edhrec",

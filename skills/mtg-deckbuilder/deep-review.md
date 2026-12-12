@@ -23,7 +23,7 @@ Write the packet to a `deep-review/` folder in the session scratchpad (or a temp
 
 ## 2. Fan-out
 
-Spawn all four lenses **in one message** so they run in parallel. Give each one the shared preamble, its own brief, and the absolute paths of the packet, `principles.md`, `archetypes.md` and `scripts/role_counts.py`. Each eval has exactly one owner; the orchestrator keeps E1 and E13. Include §8 engine checks: mana owns effective cost and turn mapping; plan owns engine map and marginal value; vegetables owns role compression and coverage; opponent owns floor/ceiling under disruption. The orchestrator owns bottleneck ranking and package economics.
+Spawn all four lenses **in one message** so they run in parallel. Give each one the shared preamble, its own brief, and the absolute paths of the packet, `principles.md`, `archetypes.md` and `scripts/role_counts.py`. Each eval has exactly one owner; the orchestrator keeps E1 and E13. Include §8 engine checks: mana owns effective cost and turn mapping; plan owns engine map and marginal value; vegetables owns role compression and coverage; opponent owns floor/ceiling under disruption. The orchestrator owns bottleneck ranking and package economics. Use rk-mtg-card-swap's dependency-analysis.md for shared trigger and prerequisite failures: vegetables profiles resource/interaction coverage, plan profiles enablers, opponent stress-tests correlated failure. Pass the review ledger and constraints to the specialist.
 
 | Lens | Reads | Owns |
 |---|---|---|
@@ -125,7 +125,7 @@ Test floor and ceiling after commander removal and after a wipe (§8c). Every fi
    - A card one lens cuts and another counts on (e.g. a 5-drop that is one of two enchantment answers): keep it, or replace it with one card that fills both roles (§5).
    - Two lenses wanting the same slot: the higher-severity problem gets it.
    - An add that breaks another lens's eval (curve, colors, budget): drop it or find one that doesn't.
-5. Build swaps per B.7: cut → add, reason, price delta. Prefer same-role swaps; a cross-role trade must meet §8d, even when both roles are near their targets. A cut from a role that is already under target needs a named eval reason (e.g. E17 for a hard-cast 6-drop) and is shown to the user as a conflict.
+5. Build swaps per B.7 using `rk-mtg-card-swap` (candidate discovery, full Oracle fit, beneficiary/cut conflicts, early combo screening): cut → add, reason, price delta. Prefer same-role swaps; a cross-role trade must meet §8d, even when both roles are near their targets. A cut from a role that is already under target needs a named eval reason (e.g. E17 for a hard-cast 6-drop) and is shown to the user as a conflict.
 6. Recount with `role_counts.py --cut … --add …` and put its before → after numbers in the swap set you hand the verifier.
 
 ## 4. Verify
@@ -145,7 +145,7 @@ and <principles.md>. Apply these swaps: <cut → add list>.
 - For every cut, read the card's oracle text against the commander's: flag any cut that
   multiplies or protects the commander's engine (pumps its power, adds counters, copies
   its triggers, protects it) unless the swap set names that interaction and the user's OK.
-Check the effective costs, turn sequences, engine dependencies, bottleneck comparison and net price on a consistent basis (§8). Flag unsupported simulation claims or incomplete budget coverage.
+Check the effective costs, turn sequences, engine dependencies, bottleneck comparison and net price on a consistent basis (§8). Apply rk-mtg-card-swap's package gates: compare correlated failure coverage before/after, full-package anti-synergies and combos, and actual versus house-adjusted valuation. Flag missing checks. Flag unsupported simulation claims or incomplete budget coverage.
 Don't write any file. Return only discrepancies: what you expected, what the swap set
 claims, and the number. Return "No discrepancies" if there are none.
 ```

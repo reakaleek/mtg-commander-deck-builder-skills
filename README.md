@@ -1,6 +1,6 @@
 # Commander deck builder skills
 
-Seven Agent Skills for building, reviewing, piloting, and goldfishing Commander decks. Archidekt text is the list format. Install the whole repo. The Skills CLI does not resolve skill-to-skill dependencies, so installing only a high-level skill is incomplete.
+Eight Agent Skills for building, reviewing, piloting, and goldfishing Commander decks. Archidekt text is the list format. Install the whole repo. The Skills CLI does not resolve skill-to-skill dependencies, so installing only a high-level skill is incomplete.
 
 The repository is private. GitHub auth is required.
 
@@ -9,7 +9,7 @@ npx skills add reakaleek/mtg-commander-deck-builder-skills
 npx skills add reakaleek/mtg-commander-deck-builder-skills --list
 ```
 
-Confirm the list shows all seven names: `mtg-deckbuilder`, `rk-mtg-commander-deck-playbook`, `rk-mtg-scryfall`, `rk-mtg-edhrec`, `rk-mtg-archidekt`, `rk-mtg-goldfish`, and `rk-mtg-spellbook`.
+Confirm the list shows all eight names: `mtg-deckbuilder`, `rk-mtg-card-swap`, `rk-mtg-commander-deck-playbook`, `rk-mtg-scryfall`, `rk-mtg-edhrec`, `rk-mtg-archidekt`, `rk-mtg-goldfish`, and `rk-mtg-spellbook`.
 
 ## Usage
 
@@ -30,6 +30,12 @@ Before anything else it establishes the table rules: bracket, Game Changer limit
 **Deep review.** Ask for a deep or thorough review to fan the same review out to four parallel subagents, each with one profile: mana and curve, vegetables and interaction, plan and synergy, and an "opponent at the table" that plays aggro, control and combo archetypes against the list. Each lens owns its own evals, the merged swap set is then checked by a verifier that recounts from scratch, and conflicts between lenses are shown to you. It costs several times a normal review, so it only runs when you ask.
 
 **Playtest loop.** Tell it how a game felt, in your own words. It appends a dated entry to `~/mtg/<deck>.log.md`, reads the whole log, and only acts on patterns across games. It asks one to three follow-up questions if the report is vague, and records the swaps you accept on that entry.
+
+### Evaluate a card or targeted swap
+
+Ask what to cut for a card, whether a candidate fits, or how to improve a specific role. `rk-mtg-card-swap` can run independently or receive a diagnosed need from `mtg-deckbuilder`. It profiles actual enablers and shared failure states before searching, evaluates bidirectional synergy and anti-synergy, compares cut opportunity costs, and validates the whole proposed package. It respects the pilot's review ledger, combo preferences and custom valuation rules. It never writes the deck file.
+
+For example, a draw package that depends entirely on combat damage may need an independent draw mechanism rather than another combat payoff. Diverse triggers must still have reliable enablers.
 
 ### Pilot a finished deck
 
@@ -105,7 +111,8 @@ These are job shapes. Fill in your commander, list, path, and budget when you ha
 
 | Skill | Needs | Does |
 | --- | --- | --- |
-| `mtg-deckbuilder` | `rk-mtg-scryfall`, `rk-mtg-archidekt`, `rk-mtg-edhrec`, `rk-mtg-spellbook`; `rk-mtg-goldfish` optional. Works with reduced checks if one is missing | Build, role-count review, and playtest log loop |
+| `mtg-deckbuilder` | `rk-mtg-card-swap`, `rk-mtg-scryfall`, `rk-mtg-archidekt`, `rk-mtg-edhrec`, `rk-mtg-spellbook`; `rk-mtg-goldfish` optional. Works with reduced checks if one is missing | Build, role-count review, and playtest log loop |
+| `rk-mtg-card-swap` | `rk-mtg-scryfall`, `rk-mtg-edhrec`, `rk-mtg-spellbook`; `rk-mtg-archidekt` for URLs, `rk-mtg-goldfish` optional; deckbuilder role methodology when available | Deck-aware discovery, fit and dependency analysis, cut selection and package validation |
 | `rk-mtg-commander-deck-playbook` | `rk-mtg-scryfall` | Write a piloting guide. Never rewrite the deck file |
 | `rk-mtg-scryfall` | nothing else | Oracle, legality, search, prices, parse, validate, deck-stats, write |
 | `rk-mtg-edhrec` | nothing else | Unofficial inclusion, synergy, theme and archetype (tag) pages, archetype matching, and average-deck JSON |
@@ -117,6 +124,7 @@ If a skill stops and tells you to install the full repo, a helper is missing. Ru
 
 ## Skills
 
+- `rk-mtg-card-swap` discovers and validates targeted card changes without writing the deck
 - `mtg-deckbuilder` builds, reviews by role counts and a land formula, and tunes from a dated playtest log
 - `rk-mtg-commander-deck-playbook` writes a piloting guide for a finished list and does not change that file
 - `rk-mtg-scryfall` looks up Oracle text, legality, searches, prices, deck-stats, and Archidekt parse or validate
