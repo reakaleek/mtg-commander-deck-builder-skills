@@ -214,7 +214,7 @@ When the helper and the table disagree, quote the table and show the arithmetic.
 
 ## 5. Cuts and replacements (V1, V2)
 
-- **Swap within a role**: removal for removal, enabler for enabler. Never cut a land, ramp, draw or disruption card to fit a payoff (V1).
+- **Swap within a role** by default: removal for removal, enabler for enabler (V1). Cross-role trades require §8d; do not sacrifice essential resource or answer coverage just to fit a payoff.
 - A card that fills two roles is the best replacement: it keeps a role and adds one (V1). Every deck needs three things: card advantage, ramp (or cheating costs) and payoff. A card that does all three is the strongest pick, and a commander that does all three lets the 99 run cheap, plain cards (V4).
 - **Score cards for four players** (V4). "Each opponent" and "on an opponent's turn" triggers fire 3× as often as in 1v1. Symmetric "any player" triggers fire only 2× as often. Rhystic Study and Smothering Tithe are staples for this reason. Attack triggers and effects that only work on your own turn fire once per four turns. That's a penalty, not a cut (Sol Ring scales badly too). Between two cards in the same role, prefer the one that scales.
 - **Recount the whole deck after every batch** of changes. Many single-card edits drift the numbers (e.g. 34 lands, 6 removal) (V1).
@@ -248,7 +248,7 @@ V1's most common mistakes, in order: **#3 trying to do too much**, **#8 enablers
 
 ## 7. Evals (V1 unless tagged)
 
-Pass/fail checks for a finished list or a proposed change set. In a review, run every row and report failures with the number. A row passes if the user's play experience explains why it doesn't apply.
+Pass/fail checks for a finished list or a proposed change set. In a review, run every row and report failures with the number. Record pass, fail, unknown (not measured or missing data), or documented exception supported by mechanics or play experience. Exceptions cannot waive hard constraints (§8).
 
 | # | Check | Pass when | Fix (§) |
 |---|---|---|---|
@@ -306,3 +306,34 @@ Pass/fail checks for a finished list or a proposed change set. In a review, run 
 | Falls behind early and never catches up | Draw (E6), timing fit (E27), rebuild (E21), multipliers over the cap (E4) |
 
 Goldfish before buying cards. Goldfishing also shows which opening hands to keep: mulligan hands with no draw (V1).
+
+## 8. Engine-driven review (working methodology, not a sourced template)
+
+Use alongside E1–E28. Legality, agreed table rules, budget and user-protected cards are hard constraints. Role targets, archetype floors, curve targets and the land formula are diagnostic heuristics. Record justified exceptions and evidence; an exception is not a measured improvement.
+
+### 8a. Understand and decompose
+
+- Describe the actual win condition separately from the archetype label. Map input → producer → resource → converter → payoff. Name dependencies, positive feedback loops, thresholds, timing windows, independent backup engines and competing resource demands. Map all commander roles.
+- Distinguish cast, ETB, attack and damage triggers and stack versus battlefield characteristics. Before a cut, read the full Oracle text of the commander, candidate and affected engine pieces. Check indirect contributions, temporary buffs, trigger order, replacement effects, cost reduction and untapping. Preserve user-vouched cards unless explicitly released.
+- For example, a power buff in a deck whose commander repeatedly deals damage equal to its power can be a burn engine, not merely a combat trick. Model the cumulative effect across subsequent triggers, including multiplayer scaling.
+
+### 8b. Measure and map
+
+- Keep printed mana value and effective casting cost separate. For significant spells record normal cost, realistic alternate/reduced cost, colored pips, prerequisites and fallback cost. Preserve printed MV for effects referencing it. Do not assume discounts before deployment or count one-shot bursts as permanent ramp.
+- Derive turn milestones: land drops, colored mana, acceleration, commander deployment, first profitable engine activation, protection, credible closing turn and recovery. Show legal accelerated and fallback sequences, setup costs, mana by color, expenditures and resources remaining. Check simultaneous color requirements, tapped lands, fetch targets, summoning sickness and restricted mana.
+- For K eligible cards in a library of N, the chance of seeing at least one in n draws without replacement is 1 − C(N−K,n)/C(N,n). Exclude command-zone cards and count copies. Specify draw rules, mulligan policy and MDFC handling. Availability is not castability; do not combine marginal color probabilities to claim joint castability. Use an appropriate joint model or explicitly modeled simulation.
+- Goldfish land statistics measure land availability, not colored sequencing or win probability. A few hands illustrate lines, not population rates. Compare simulations under identical seeds (if supported), iterations, rules and assumptions. Report modeled events, uncertainty and unsupported mechanics; never claim an unrun simulation.
+
+### 8c. Evaluate marginal value and bottlenecks
+
+- Compare a card against a plausible replacement: setup cost, incremental mana, cards, damage or other win progress per relevant resource. Model repeated and nonlinear effects with legal ordered sequences, starting board, prerequisites, interaction assumptions and whether setup costs are excluded.
+- Evaluate opening development, functioning engine, behind/disrupted and closing turn. Distinguish floor, ceiling and realistic frequency; high ceiling is not automatically win-more. Track role compression without counting mutually exclusive modes as simultaneous benefits. Check which existing cards gain or lose value.
+- Rank problems by impact on the actual plan, frequency/evidence and severity rather than template deviation alone. Identify the limiting resource or dependency. Prefer consistency or resilience improvements without diluting critical fuel.
+- Value protection against total investment at risk: accumulated counters/resources, tax, tempo, cards and engine access. Compare protection types against the pod's threats and compatibility with the deck's own targeting, sacrifice, recursion and timing. Test commander removal and wipe scenarios; distinguish protection from recovery.
+
+### 8d. Optimize packages and validate
+
+- Prefer same-role swaps, but allow a cross-role trade when it fixes a named bottleneck, the sacrificed role's remaining coverage is explicit and post-swap evals support it. Explain what is gained and lost; never silently cut a central engine or user-vouched card.
+- Establish currency, pricing basis (cheapest eligible printing or specified printing), source and freshness. Normalize names if cheapest-print pricing is required; do not mix displayed deck values and cheapest-print totals. Include quantities, cuts, adds, unknown prices and coverage. Net delta = additions − cuts; final value = baseline + net delta. Acquisition cost is separate. Unknown prices are not zero; incomplete totals cannot certify a cap. Respect a specified range, not just its upper bound.
+- Report baseline → proposed bottleneck metrics, effective curve, color coverage, fuel/engine balance, interaction, protection and total price where relevant. Include all E1–E28 statuses (pass/fail/unknown or documented exception). Separate measurements, illustrative scenarios and qualitative judgments; do not invent scores or win rates.
+- Present plan and strengths, ranked bottlenecks, evidence, complete cut → add packages, trade-offs, budget and validation status. On pilot feedback, update the engine map and protected cards, withdraw invalid cuts and revalidate the complete package.
