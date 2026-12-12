@@ -1,0 +1,11 @@
+# Deck-aware discovery
+
+Before querying, define the job in terms of actual game actions and the observed bottleneck, not just a role label. Inventory existing actions (casts, ETBs, attacks, damage, deaths, land drops, opponent actions, activations), their eligible cards and frequency. Separate cards that enable an event from payoffs for it. Include token generation, recursion, commander availability, timing windows, costs and once-per-turn caps. Count named eligible cards from full Oracle text, respecting quantities and faces; do not count the candidate itself unless its wording permits it.
+
+Use dependency-analysis.md to identify the failure states a new engine should cover. Derive positive predicates and exclusions before search. For example, an Aura/Equipment-heavy creature-light list needing draw calls for cast or Equipment-entry engines and commander-independent draw, not generic creature ETB draw without evidence.
+
+Use rk-mtg-scryfall's finding-cards.md for search syntax, source order and fit checks. EDHREC inclusion is a lead, not proof; search Scryfall for underplayed, new, budget and complementary engines. Apply identity, legality, existing-list exclusion and table filters; allow land candidates for land swaps. Price filters must not wrongly exclude permitted valuation exceptions. Verify unknown tags, exact names and all faces. Widen queries if results are thin rather than forcing a popular staple.
+
+For shortlisted engines report named eligible enablers and count, realistic activation opportunities early/mid/late, setup and resource costs, caps and dependency gaps. Counts are potential, not expected trigger rates. Estimate frequency only with explicit assumptions or supported simulation. Reject weak enabler density unless an explicit package fixes it and the package passes all checks. A card may solve the role through a different mechanism entirely; consider that alternative.
+
+Screen each candidate for unwanted combos using Spellbook almost-included results and the candidate-added list where available; independently inspect Oracle interactions including mandatory triggers and non-catalogued loops. No catalog match is not proof of no loop. Repeat on the final package. Keep rejection reasons in the ledger.
