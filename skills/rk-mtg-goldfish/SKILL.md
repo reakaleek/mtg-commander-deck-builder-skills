@@ -73,6 +73,8 @@ python scripts/goldfish.py stats deck.txt --types types.json --mana-target 3 --s
 
 `sweet_spot_definition` in the output states the exact thresholds used. Quote it whenever you quote the percentage, because the number is meaningless without it.
 
+Land availability is not actual mana availability or spell castability. Do not infer colored-source sequencing, commander deployment rates or win rates from these statistics. Report the iteration count, seed if supported, commander handling, draw convention, and whether mulligans or MDFCs were modeled. Check the actual helper behavior before claiming multiplayer draw rules or a free mulligan; if unsupported, disclose it and treat results as a restricted model. Compare lists under identical assumptions.
+
 ## Multiplayer goldfishing
 
 For a 4-player simulation, run `new` once per seat with that seat's own decklist and its own `--state` file, then advance seats independently with `next-turn` in whatever order the table's turn order requires. This skill does not model combat, life totals, or interaction between seats: track outside effects (damage, removal, stolen permanents) with `move` calls between the affected seats' state files.
