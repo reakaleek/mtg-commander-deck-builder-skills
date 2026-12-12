@@ -1,6 +1,6 @@
 ---
 name: rk-mtg-scryfall
-description: "Query Scryfall via the REST API, search syntax, collection batches, cheapest-print prices, Archidekt deck parsing, deck-stats, and bulk data dumps. Use when looking up Magic cards, writing Scryfall searches, fetching a decklist, resolving card names, pricing a list, parsing Archidekt text, or summarizing a list's curve and mana."
+description: "Query Scryfall via the REST API, search syntax, collection batches, cheapest-print prices, Archidekt deck parsing, deck-stats, and bulk data dumps. Use for raw Magic card lookup, Scryfall searches, name resolution, pricing, parsing pasted Archidekt text, and deck statistics. For fetching an Archidekt URL use rk-mtg-archidekt; for deck-aware recommendations use the appropriate decision skill."
 ---
 
 # Scryfall

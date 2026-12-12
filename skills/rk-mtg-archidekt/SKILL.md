@@ -1,6 +1,6 @@
 ---
 name: rk-mtg-archidekt
-description: "Derive an Archidekt API URL from a deck page URL and fetch that deck's JSON. Use when the user shares an Archidekt deck link, asks how to read or parse an Archidekt URL, or wants a deck fetched directly from Archidekt instead of pasting an export."
+description: "Derive an Archidekt API URL from a deck page URL and fetch that deck's JSON. Use for a bare Archidekt deck link or an explicit fetch/parse request. When a URL accompanies a review, swap, or piloting request, act as a data helper for that intent rather than replacing the decision skill."
 ---
 
 # Archidekt

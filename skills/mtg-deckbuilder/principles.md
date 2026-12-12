@@ -264,7 +264,7 @@ Pass/fail checks for a finished list or a proposed change set. In a review, run 
 | E10 | Curve | 6+ at cap (or an oval ramp/cheat deck); 2 is the largest slot; across 3+ goldfish games, at most one of turns 2–6 per game leaves 2+ mana unspent. Mana held up counts as spent only up to the cost of instant-speed cards or abilities in hand it could cast (colors included). (Working threshold, not from a source.) | §2 |
 | E11 | Lands | Count ≥ formula result, rounded up; basics cover every fetch effect; sources match pips | §3 |
 | E12 | Narrow answers | Each one is justified by the pod meta or this deck's weak point | §5 |
-| E13 | Recount | After any change set, every role, curve and land count is recounted and still on target | §5 |
+| E13 | Recount | After any change set, every role, curve and land count is recounted; deviations from heuristic targets are documented and justified, and hard constraints remain satisfied | §5 |
 | E14 | Power fit | Expected win turn and bracket match the pod's. Explosive effects (mana doublers, extra turns, cast-for-free engines) are the biggest bracket dial: roughly 2 in bracket 2, 3–5 in bracket 3, ~9 in bracket 4 (V4, one builder's rough guide) | trap 14 |
 | E15 | Commander role | Enabler/payoff/enhancer mix matches the commander's role | §4 |
 | E16 | Vegetables | Ramp, Draw, Targeted and Mass all at target (Targeted and Mass adjusted for deck speed per §1a); Mass covers creatures, artifacts/enchantments and the graveyard | §1, §1a |
