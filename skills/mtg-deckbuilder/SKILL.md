@@ -1,6 +1,6 @@
 ---
 name: mtg-deckbuilder
-description: "Build, review, trim or playtest-tune an entire Commander (EDH) deck. Use for whole-deck construction, diagnosis, deep review or game reports. For a specific card, cut, or role upgrade in an existing deck, use rk-mtg-card-swap instead; a deck URL alone is retrieval, not a review."
+description: "Build, review, trim or playtest-tune an entire Commander (EDH) deck. Use for whole-deck construction, quadrant analysis, diagnosis, deep review or game reports. For a specific card, cut, or role upgrade in an existing deck, use rk-mtg-card-swap instead; a deck URL alone is retrieval, not a review."
 ---
 
 # MTG Deckbuilder
@@ -48,9 +48,13 @@ Apply in order: (1) format legality, agreed hard constraints and write permissio
 
 Plain `.txt` lists don't mark the commander, so always pass the commander name. If a helper is unavailable, use only its documented fallback if any; otherwise disclose missing evidence and mark affected checks unknown. Continue provisionally when possible; do not certify an unverified hard constraint.
 
+## Game states
+
+Use [quadrant-theory.md](quadrant-theory.md) for a brief assessment in A.2 and B.5. Include commander independence and the empty-board test. For a requested quadrant scorecard, use the full method with the verified list and Oracle text. A scorecard alone does not require the deep-review fan-out.
+
 ## Card selection handoff
 
-Use `rk-mtg-card-swap` for targeted discovery, fit checks and swap packages in builds, reviews and playtest tuning. Pass the plan, list, full Oracle evidence, role counts, constraints, observed failures and review ledger. Use its dependency-analysis.md methodology to diagnose trigger concentration and shared failure states before selecting candidates. Keep the deckbuilder's final evals and approval gate. If the skill is missing, disclose reduced checks and perform the same analysis inline.
+Use `rk-mtg-card-swap` for targeted discovery, fit checks and swap packages in builds, reviews and playtest tuning. Pass the game states to improve and preserve. Compare the package’s gains and losses in those states when presenting swaps. Pass the plan, list, full Oracle evidence, role counts, constraints, observed failures and review ledger. Use its dependency-analysis.md methodology to diagnose trigger concentration and shared failure states before selecting candidates. Keep the deckbuilder's final evals and approval gate. If the skill is missing, disclose reduced checks and perform the same analysis inline.
 
 ## A. BUILD
 
@@ -68,7 +72,7 @@ Use `rk-mtg-card-swap` for targeted discovery, fit checks and swap packages in b
 1. Load the deck (Archidekt URL → `fetch --out`, or `~/mtg/<deck>.txt`). Read `~/mtg/<deck>.log.md` if it exists, plus memory notes for this deck. **If play experience is missing, invite it** (1–3 questions, as in C.1): which cards win games or feel strongest, what usually kills or stalls the deck, and how the table treats it (e.g. targeted early). Cards named as winners count as vouched; a recurring complaint is a problem to rank in B.6. Do not invent playtest observations or block a requested provisional review on missing answers.
 2. Run `deck-stats` and `prices`. Check budget and GC count first; constraint violations are problems before anything else.
 3. **Identify the plan** before tagging, because it decides what counts as Enabler, Payoff or off-plan. Run `archetype-match` on 3–5 likely slugs (archetypes.md, How to use it). From the commander, the list and that output, state the archetype, log line, steps, commander role and wincons, and name any second package the match shows. Map the engines, true win condition and dependencies (§8a). Invite correction; proceed provisionally if confirmation is unavailable, and record assumptions.
-4. **Tag every card** (§1 tags, with secondaries) from the full oracle text, never a truncated excerpt (a card's last line is often its engine), one row per card in a table with `Qty | Card | Primary | Secondaries | MV | Hits` columns (Hits: what a Targeted card answers). Get every count from `scripts/role_counts.py`, never by hand. Keep the tag table available; lead with the plan and findings. Record effective costs separately from MV (§8b).
+4. **Tag every card** (§1 tags, with secondaries) from the full oracle text, never a truncated excerpt (a card's last line is often its engine), one row per card in a table with `Qty | Card | Primary | Secondaries | MV | Hits` columns (Hits: what a Targeted card answers). Get every role count from `scripts/role_counts.py`, never by hand. Keep the tag table available; lead with the plan and findings. Record effective costs separately from MV (§8b).
 5. **Run the evals** (§7) and engine checks (§8): show evidence and status for each row, plus turn mapping, availability versus castability, and failure scenarios, including trigger and dependency concentration for affected roles. Never present unrun checks as passes.
 6. **Name the 3–5 biggest problems**, most impactful first; break ties with §6's most-common order. Rank by bottleneck impact and evidence (§8c), not template deviation alone. Each needs a measured number, concrete interaction, failed eval or clearly labeled hypothesis.
 7. **Propose swap packages** (§5, §8d) via `rk-mtg-card-swap` that fix those problems: cut → add, role, reason, price delta. Prefer same-role swaps and role compression; justify cross-role trades with remaining coverage and marginal value (§8c–d). **Before cutting a card, check it against the commander's text** and state the interaction in one line (e.g. "pumps the commander's power, which sets its burn"; "none"). A card that multiplies or protects the commander's own engine is central to the plan: ask before cutting it, whatever its tag says.
@@ -89,12 +93,13 @@ Log file: `~/mtg/<deck>.log.md`, append-only. Create it with a `# <Deck> playtes
    ## YYYY-MM-DD — <W/L, turn, opponents if known>
    - Felt: <user's words, lightly trimmed>
    - Stars: … | Duds: … | Stuck in hand: …
+   - Game state: <developing, parity, winning, losing or unknown> — <threat or resource gap if known>
    - Problems: <screw/flood, no answers, ran out of gas, too slow, …>
    - Changes made: <cut → add> (or "none")
    ```
 3. **Read the whole log** before suggesting anything. Tally recurring problems and cards across entries, and show the tally.
 4. **Act only on patterns**: a problem in 2+ games, or a card that disappointed repeatedly. A single flop is not a cut unless the user says so. When nothing is a pattern yet, say "no change yet" and what to watch for next game.
-5. Map each pattern to a role with §7's symptom table (e.g. "ran out of gas" → Draw, "no answers" → Targeted/Mass, "screw" → lands/ramp, recomputed with §3). Propose justified swaps as in B.7–8.
+5. Revisit the relevant quadrant and recovery scenario for recurring problems. Map each pattern to a role with §7's symptom table (e.g. "ran out of gas" → Draw, "no answers" → Targeted/Mass, "screw" → lands/ramp, recomputed with §3). Propose justified swaps as in B.7–8.
 6. After the user decides, update **that entry's** `Changes made:` line with the accepted swaps (the only edit allowed to an existing entry). Then write the accepted swaps to the deck file.
 
 ## Output style
