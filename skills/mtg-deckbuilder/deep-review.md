@@ -17,9 +17,11 @@ Write the packet to a `deep-review/` folder in the session scratchpad (or a temp
 | `stats.json` | `rk-mtg-scryfall deck-stats` output |
 | `prices.json` | `rk-mtg-scryfall prices` output |
 | `tags.md` | the B.4 tag table: one row per card, lands and basics included (`Qty` for basics), columns `Qty \| Card \| Primary \| Secondaries \| MV \| Hits` |
-| `counts.json` | `scripts/role_counts.py tags.md --commander <name> --stats stats.json`. Every count in the packet comes from here; don't sum by hand. Its `avg_mv_nonland_excl_mdfc` is the §3 avgMV (deck-stats' average includes the commander and MDFCs), and `land_formula` is the §3 result |
+| `counts.json` | `scripts/role_counts.py tags.md --commander <name> --stats stats.json`. Every role count in the packet comes from here; don't sum by hand. Its `avg_mv_nonland_excl_mdfc` is the §3 avgMV (deck-stats' average includes the commander and MDFCs), and `land_formula` is the §3 result |
 | `archetype.json` | the B.3 `rk-mtg-edhrec archetype-match` output |
 | `context.md` | the commander and its full oracle text; the B.1 play-experience answers (cards that win games, what kills the deck, how the table treats it); the confirmed or provisional plan from B.3 (archetype or hybrid, log line, steps, commander role, early/late-weak guess); table rules from `~/mtg/AGENTS.md`; this deck's notes (vouched and disliked cards); any conflict between sources of table rules (e.g. a playbook header vs the rules file), keeping the user's rules file and flagging the rest; E1 result and any violation; the full `~/mtg/<deck>.log.md` if it exists |
+
+Before fan-out, the orchestrator prepares the full [quadrant scorecard](quadrant-theory.md) once. Include scenarios in context.md and scores.csv with the packet. Run scripts/quadrant_counts.py for the distribution. If evidence is incomplete, report coverage.
 
 ## 2. Fan-out
 
@@ -38,13 +40,13 @@ If the Agent tool isn't available, run the briefs one after another inline, in t
 
 ```
 You are one lens in a parallel Commander deck review. Read the packet in <packet dir>
-(deck.txt, stats.json, prices.json, tags.md, counts.json, archetype.json, context.md) and the sections of
+(deck.txt, stats.json, prices.json, tags.md, counts.json, scores.csv, archetype.json, context.md) and the sections of
 <principles.md> named in your brief. principles.md holds every target; cite its
 section and eval numbers, and don't use targets from memory.
 
 Rules:
 - Use tags.md and counts.json as given. If you disagree with a tag, list it under
-  "Disputed tags"; don't recount with your own tags. For any other count, run
+  "Disputed tags"; don't recount with your own tags. For any other role count, run
   <role_counts.py> rather than summing by hand.
 - Judge only your own evals. Mention something outside them only if it is severe,
   in one line under "Outside my lens".
@@ -128,6 +130,8 @@ Test floor and ceiling after commander removal and after a wipe (§8c). Every fi
 5. Build swaps per B.7 using `rk-mtg-card-swap` (candidate discovery, full Oracle fit, beneficiary/cut conflicts, early combo screening): cut → add, reason, price delta. Prefer same-role swaps; a cross-role trade must meet §8d, even when both roles are near their targets. A cut from a role that is already under target needs a named eval reason (e.g. E17 for a hard-cast 6-drop) and is shown to the user as a conflict.
 6. Recount with `role_counts.py --cut … --add …` and put its before → after numbers in the swap set you hand the verifier.
 
+Compare state coverage for the merged package. Reassess affected cards, save revised.csv and run scripts/quadrant_counts.py scores.csv --after revised.csv when scores are available. Pass both scorecards and the summary to the verifier. Include the trade-offs in the final report.
+
 ## 4. Verify
 
 Spawn one verifier with the packet paths, `principles.md`, and the proposed swap set:
@@ -135,6 +139,7 @@ Spawn one verifier with the packet paths, `principles.md`, and the proposed swap
 ```
 You check a proposed change set for a Commander deck. Read the packet in <packet dir>
 and <principles.md>. Apply these swaps: <cut → add list>.
+- Check scored cards against both lists, verify the quadrant deltas and flag unsupported recovery assumptions.
 - Recount (E13) with <role_counts.py> --cut/--add, checking the tags it gives each
   added card against oracle text: every §1 role, the curve, the §3 land formula with its
   arithmetic (`land_formula` before → after), the §3b sources for any color a swap touched, total price and Game
