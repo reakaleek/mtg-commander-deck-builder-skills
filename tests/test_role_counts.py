@@ -58,10 +58,48 @@ class RoleCountsTests(unittest.TestCase):
         self.assertEqual(result["delta"]["game_plan_roles"], {"Enabler": -1, "Payoff": 1})
         self.assertEqual(result["delta"]["payoff_or_enhancer"], 1)
 
+    def test_same_total_different_setup(self):
+        def count(lines):
+            return rc.summarize(rc.parse_table(HEADER + lines), set())
+
+        before = count("| 25 | Makers | Tokens | Initiator | 2 | |")
+        after = count(
+            "| 10 | Makers | Tokens | Initiator | 2 | |\n"
+            "| 7 | Shields | Protection | Sustainer | 2 | |\n"
+            "| 8 | Returns | Recursion | Recovery | 2 | |"
+        )
+        change = rc.delta(before, after)
+        self.assertEqual(after["game_plan_roles"]["Enabler"], 25)
+        self.assertEqual(change["game_plan_roles"], {})
+        self.assertEqual(change["plan_details"], {"Initiator": -15, "Sustainer": 7, "Recovery": 8})
+
+    def test_details_overlap_and_legacy_unknowns(self):
+        counts = rc.summarize([
+            rc.parse_add("Engine|Draw|Enabler, Initiator, Recovery, Value, Conversion, Finisher, Enhancer|2|"),
+            rc.parse_add("Old|Payoff|Enabler|3|"),
+        ], set())
+        self.assertEqual(counts["game_plan_roles"], {"Enabler": 2, "Payoff": 2, "Enhancer": 1})
+        self.assertEqual(counts["payoff_or_enhancer"], 2)
+        self.assertEqual(counts["unspecified_plan_roles"], {"Enabler": 1, "Payoff": 1})
+        self.assertEqual(counts["plan_details"]["Finisher"], 1)
+        self.assertEqual(counts["plan_details"]["Sustainer"], 0)
+
+    def test_targeted_order_and_lands(self):
+        for roles in ("Tokens|Targeted", "Targeted|Tokens"):
+            counts = rc.summarize([
+                rc.parse_add(f"Answer|{roles}|2|creature"),
+                rc.parse_add("Utility|Land|Targeted|0|land"),
+                rc.parse_add("Spell // Land|Support|Land, Targeted|2|flexible"),
+            ], set())
+            self.assertEqual(counts["functional_roles"]["Targeted"], 3)
+            self.assertEqual(counts["targeted_mv_le_2"], 2)
+            self.assertEqual(counts["targeted_hits"], {"creature": 1, "land": 1, "flexible": 1})
+
     def test_invalid_rows(self):
         for row in [
             "| x | Example | Ramp | | 2 | |",
             "| 0 | Example | Ramp | | 2 | |",
+            "| 1 | Example | Initiator | | 2 | |",
             "| 1 | Example | Unknown | | 2 | |",
             "| 1 | Example | Ramp | Unknown | 2 | |",
             "| 1 | Example | Ramp, Draw | | 2 | |",
