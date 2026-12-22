@@ -2,6 +2,12 @@
 
 Read complete Oracle text, including modes, costs, restrictions, all faces, recursion and timing. For each candidate show job, named enablers and counts, event/dependency profile, effective cost and colored mana, floor/ceiling, role compression (simultaneous vs mutually exclusive), commander independence, and price/legality evidence.
 
+## Evidence and fair comparisons
+
+Distinguish observed gameplay failure, demonstrated structural failure, probabilistic risk, theoretical weakness and optional optimization (deckbuilder §8c). Give the evidence and impact separately. A measured event rate alone cannot demonstrate that the deck fails its job.
+
+Define the pilot’s desired outcome and the capabilities to preserve. Include alternative successful openings or fallback sequences that fit the strategy. For each plausible cut and addition use the same starting resources, timing, opponents and disruption. Compare the opening, normal operation, a late draw and recovery. Identify when the incumbent wins, when the candidate wins and how often those states matter if known. State what any simulation leaves out.
+
 ## Bidirectional interactions
 
 Evaluate how the deck enables the candidate AND how the candidate changes existing cards' value. Map beneficiaries and conflicts, including proposed cuts. Flash and free attachment can improve expensive Equipment; an already flash/auto-attaching card gains less. Recompute for the full package.

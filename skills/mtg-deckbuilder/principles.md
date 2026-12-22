@@ -19,17 +19,17 @@ All targets are starting points for an untested deck. Once the user has played i
 | Role | Target | Counts | Does not count |
 |---|---|---|---|
 | Lands | formula, §3 | lands, MDFC lands, channel lands; 1-mana landcyclers optional | |
-| Ramp | 10 (12 with a 4-MV commander or ramp-matters plan) | dorks, rocks, land ramp: permanent extra mana | rituals, one-shot treasure bursts, cost reducers (tag them `Enabler`) |
+| Ramp | 10 (12 with a 4-MV commander or ramp-matters plan) | dorks, rocks, land ramp: permanent extra mana | rituals, one-shot treasure bursts, cost reducers (use `Support` and assess plan roles separately) |
 | Card advantage | ≥12, more is fine | net more cards: draw-2+, repeatable draw engines, impulse draw, Land Tax | cantrips, looters/rummagers, "draw extra when you draw" enhancers, scry; self-mill counts ⅔ and only in decks that play from the graveyard |
 | Targeted disruption | 12 | 1-for-1 answers: removal, counters, bounce, land destruction, single-target graveyard exile, tappers, single-target goad (V5) | your own protection spells |
 | Mass disruption | 6, split ~2–3 creature wipes, ~1 artifact/enchantment sweeper, ~1 graveyard hate | wipes, one-sided wipes, fogs, Teferi's Protection-style, Propaganda/tax pieces, mass graveyard hate | |
-| Plan | ~30 | enablers > payoffs > enhancers; protection and recursion count as enablers | |
+| Plan | ~30 | start with §4’s mix for this commander and archetype; protection and recursion count as enablers | |
 
 - These total 108 on purpose. Cards that fill two roles are what make it fit. An MDFC or channel land counts **fully** in both its land role and its spell role (V2).
 - A modal card (Cyclonic Rift, Vandalblast) goes in **one** bucket, chosen by how you normally cast it. Don't count it twice (V2).
-- Tags (one primary, plus optional secondaries): `Land` `Ramp` `Draw` `Selection` `Targeted` `Mass` `Protection` `Enabler` `Payoff` `Enhancer` `Wincon`.
+- Functional tags (one primary, plus optional secondaries) are `Land` `Ramp` `Draw` `Selection` `Targeted` `Mass` `Protection` `Tokens` `Recursion` `Support` `Wincon`. Use `Support` for a job outside these categories and name the job in the explanation.
   `Selection` (looting, cantrips, tutors, self-mill outside graveyard decks) is tracked but never counts toward Draw. V3 counts it more broadly; V2's strict definition keeps real draw from being overstated.
-- Plan tags (V1): **Enabler** is the action the plan feeds on (the instant you cast, the card that makes two goblins). **Payoff** rewards it ("whenever you cast…, draw"; "goblins get +1/+1"). **Enhancer** multiplies it ("double it", "deal 3 instead"). A big spell that scales with the theme is still a payoff.
+- Game plan tags (V1): **Enabler** is the action the plan feeds on (the instant you cast, the card that makes two goblins). **Payoff** rewards it ("whenever you cast…, draw"; "goblins get +1/+1"). **Enhancer** multiplies it ("double it", "deal 3 instead"). A big spell that scales with the theme is still a payoff.
 - Targeted disruption should include cheap answers (MV ≤ 2, ideally 1) that slow a threat before it snowballs, not only answers for when you are about to die. Treat removal as slowing opponents down, not stopping them. The best turns develop your board and remove something in the same turn (V1).
 - Protection has no target number; no source gives one. It is capped by the redundancy rule in §5.
 - **Why these counts** (V2, hypergeometric): 10 ramp is 54% to have one in the opening 7 and 63% by turn 2; 12 is 70.4% by turn 2. Reliably having 2-MV ramp on turn 2 takes 14–15. The same 70.4% is why Targeted is 12: the point is having one in hand when it's needed, so a card that hits several permanent types still counts once.
@@ -37,6 +37,42 @@ All targets are starting points for an untested deck. Once the user has played i
 - **Draw borderline cases** (V2): Sylvan Library counts only if you will pay life with it. Mindstone and Sensei's Divining Top only replace themselves, so they don't count. The lower your card quality or the more specific pieces the plan needs, the more draw it needs. Run 15 if you can; draw makes up for being short in other roles.
 - **Mass vs. Targeted** (V2): it's Mass if after casting it you are at card parity or better against **each** opponent (Grasp of Fate-style one-per-opponent counts). It's Targeted if any opponent comes out a card ahead. Fogs, Teferi's Protection-style effects, and static taxes or "enters tapped" pieces are Mass because they disrupt a whole turn. A deck heavy in Mass explains why opponents dislike playing against it.
 - Tag by hand rather than trusting an auto-tagger; sorting cards yourself shows how the deck works and which cards fill two roles (V2).
+
+### Two views of the same cards
+
+For each card, ask what job it does and how it advances the declared plan (§4). Keep the existing tag table. Put its main functional job in `Primary` and any other functions and applicable game plan roles in `Secondaries`. Leave game plan tags off generic utility. Keep protection and recursion that preserve the engine in Enabler coverage, but distinguish them from cards that start the plan on an empty board.
+
+For each plan tag, record the prerequisite or input → output → next use in this deck. For instance, an attack trigger that makes tokens rewards an attack and supplies bodies for sacrifice. Tag both steps when the plan uses both. Check whether the attack itself needs another card.
+
+Use these details in `Secondaries` for new analyses. Each implies its parent once, even alongside an explicit parent or another detail from the same group.
+
+- **Enabler** — `Initiator` starts the plan without an established engine, `Sustainer` keeps it running, and `Recovery` restores it after disruption. Name any setup or graveyard requirements. Protection alone cannot start a token engine.
+- **Payoff** — `Value` produces resources, `Conversion` turns them into progress toward victory, and `Finisher` can close the game from a specified position. Explain the required board, mana and timing. A generic win condition can be a `Wincon` without rewarding the plan.
+- **Enhancer** retains its existing tag. Explain what it multiplies.
+
+For a deck that makes tokens and attacks with them, the tags might look like this.
+
+| Qty | Card | Primary | Secondaries | MV | Hits |
+|---|---|---|---|---|---|
+| 1 | Saproling Migration | Tokens | Initiator | 2 | |
+| 1 | Skullclamp | Draw | Value | 1 | |
+| 1 | Beastmaster Ascension | Wincon | Conversion, Finisher | 3 | |
+| 1 | Parallel Lives | Support | Enhancer | 4 | |
+| 1 | Forest | Land | | | |
+
+Here Skullclamp converts expendable bodies into cards, Ascension rewards attacks and can finish once seven quest counters and enough unblocked power make combat lethal, and Parallel Lives increases token production. In a deck without expendable creatures, reassess Skullclamp's payoff tag. Award multiple plan tags only for distinct contributions and explain each.
+
+Use `role_counts.py` for both views. `functional_roles` and `game_plan_roles` count copies across primary and secondary tags, including older tables with plan tags in Primary. Read `plan_details` alongside `unspecified_plan_roles`. The latter counts Enabler and Payoff copies lacking detail. Revisit those cards before diagnosing a shortage. Missing classifications leave coverage uncertain. Each copy counts once per applicable tag. Never sum columns to estimate deck size. For E4 use `payoff_or_enhancer` to count the union once. Discuss the commander's role separately from library counts.
+
+Report both balances and the bottleneck. Which enablers work from behind? Which payoffs produce more resources and which close the game? Identify shared dependencies, including multiple tutors that rely on the same finisher. Apply §4's commander and archetype exceptions before recommending changes. The counts alone cannot establish that the engine works.
+
+### When can the deck perform each job?
+
+Cards that fill the same functional role can serve different purposes in the game plan. For each important job, ask **what has to be true before this card can do it?** Check which cards help establish the plan, which reward or amplify it once it is running, and which still work when rebuilding. Several cards can fail together if they all need the same resource. Keep these conditions separate from the tags. A card that works on an empty board earns an Enabler tag only if it actually enables the declared plan.
+
+**Draw** is a useful test. A spell that draws two cards on resolution can find the first token maker after a wipe. An engine that draws whenever a token enters rewards you for already having a way to make tokens. Both count as Draw. Replacing the spell with the engine can raise the number of cards you draw on a strong turn while leaving fewer ways to restart.
+
+**Removal** works the same way. A fight spell and a spell that destroys a target creature can both count as Targeted. If you have no creature of your own, only the latter can answer an opposing threat. Check whether the remaining answers cover that situation before making the swap.
 
 ## 1a. Disruption package (V5)
 
@@ -202,12 +238,12 @@ When the helper and the table disagree, quote the table and show the arithmetic.
 - **One direction.** Card slots are limited, so every side plan weakens the main one. Watch for themes that look the same but pull against each other (hoard clues vs. sacrifice clues, go-wide pump vs. sacrifice drain, counters vs. sacrificing their holders). Keep the shared core (e.g. "an artifact enters") and commit to one side (V1).
 - **Commander role** (V2). Payoff commander (e.g. "whenever a ninja deals damage"): the deck is mostly enablers, with only ~2 extra payoffs. Enabler commander (the commander *is* the plan, e.g. Kaalia): protection and haste count as enablers; V2's example runs 8–10 enablers and 15–18 payoffs. Enhancer commander (e.g. an attack-trigger doubler): as many enablers as possible (25+ triggers), and at most 1–2 extra enhancers, which are win-more.
 - A plan-specific floor applies even when the commander helps (V2). The floors, parts and weak points per archetype are in [archetypes.md](archetypes.md) (E28).
-- **Enablers are the biggest plan bucket**, about 25–30 cards that start the plan (V1). Enhancers: only the best 4–5 (V2).
+- For a plan driven by the library, start with about 25–30 cards that start the plan (V1) and the best 4–5 enhancers (V2). Adjust for the commander and archetype above.
 - **Resilience** (V3): build the plan around not losing. Layer resilience into the plan's own cards: lifegain, threats on artifacts or enchantments, recursion, land ramp (lands rarely die). A "layer" that needs its own package is a side plan (V1 trap).
 - **Rebuild after a wipe** (V4): a full hand, a ramp lead, recursion and key pieces at MV ≤ 3 let the deck redeploy within a turn or two. Key pieces that aren't creatures dodge most wipes: removal gets scarcer from creature → artifact → enchantment → planeswalker → land, and vehicles or permanents that aren't creatures on opponents' turns dodge creature wipes. Cheap fodder means blocking doesn't cost an engine piece.
 - **Survives losing the commander?** Count how many cards go dead if the commander is answered (V1).
 - **Build for being behind** (V5): at a table of four even decks, any one player is not in the lead about 75% of the time, so "behind" is the normal state. A deck stronger than its pod is behind less often; the pod meta overrides this default. Score borderline cards by how they play from behind. This is about table position, not consistency: a deck can have a high floor and still have nothing to do once someone else is out in front. Rebuild (E21) and the disruption package (§1a) are the main catch-up tools.
-  - *Own extension, not from V5:* sort cards by whether they **make** resources (draw, answers, tokens, recursion, ramp) or **multiply** ones already on the board (anthems, doublers, extra combats). Makers help from any position; multipliers need a board first. A multiplier the plan depends on (a go-wide deck's anthems, which §1 counts as payoffs) stays a payoff. Other multipliers count against the enhancer cap (E4).
+  - *Own extension, not from V5:* sort cards by whether they **make** resources (draw, answers, tokens, recursion, ramp) or **multiply** ones already on the board (anthems, doublers, extra combats). Check which makers function from behind; multipliers need a board first. A multiplier the plan depends on (a go-wide deck's anthems, which §1 counts as payoffs) stays a payoff. Other multipliers count toward the adjusted enhancer target (E4).
 - **Hide the finish** (V4): the table attacks what it can see. A deck whose winning power is mostly in hand (finishers that win the turn they're cast, haste or flash threats, instant-speed or one-shot wincons) looks smaller than it is. A deck that wins from engines already on the board shows its threat a full turn cycle early and gets answered or attacked first. Lots of small pieces that each look harmless also hide power, because opponents misjudge the board.
 - **Instant speed** (V3): prefer modal, instant-speed and activated options so decisions can wait until the end step before your turn.
 - **Clear win check** (V3): goldfish to the target win turn and ask: can I win? Is there a card that would win from here? Is there enough value on board? Is there enough draw to find the wincon? If not, add wincon density or on-plan draw.
@@ -250,12 +286,16 @@ V1's most common mistakes, in order: **#3 trying to do too much**, **#8 enablers
 
 Pass/fail checks for a finished list or a proposed change set. In a review, run every row and report failures with the number. Record pass, fail, unknown (not measured or missing data), or documented exception supported by mechanics or play experience. Exceptions cannot waive hard constraints (§8).
 
+**Coverage check (working method).** For every important job, report the nominal count, shared prerequisites, a realistic disruption or timing problem, and the independent options still usable then. Apply the result to the affected rows, including E16. Fail a row when the job is required there and no viable line remains, even if the count meets its target. Mark unknown when evidence is missing. Explain deliberate concentration and show how the fallback works.
+
+For E4 compare the §1 details with the turn windows in §4. Test commander availability and tax separately. An enabler in the command zone can justify fewer library initiators. Protection cannot substitute for a missing first threat. For E7 and E24, count Targeted in either tag position. Utility lands contribute hits only. Spell/land MDFCs use the spell’s MV. Verify actual costs, modes and setup before crediting early interaction.
+
 | # | Check | Pass when | Fix (§) |
 |---|---|---|---|
 | E1 | Constraints | Budget, Game Changer count, combo rules and bracket all within table rules | same-role swap (§5) |
 | E2 | Plan | Log line names one finisher type; ≤3 steps; step 1 is useful alone | §4 |
 | E3 | One direction | No two payoff groups in contention; no off-plan side packages | §4, trap 3 |
-| E4 | Enablers | Enablers ≥ 25 and > payoffs + enhancers; enhancers, including multipliers that aren't the plan's payoffs, ≤ best 4–5 (§4 build for being behind) | §4 |
+| E4 | Game plan balance | Explain the mix for this commander and archetype. Show how the deck starts on time, sustains or rebuilds, and converts resources into a win. Identify the limiting step and justify deviations from §4. | §4 |
 | E5 | Non-stacking | Every effect whose second copy is dead has ≤5 copies (≤3 with self-mill + recursion) | §5 |
 | E6 | Draw | Card advantage ≥ 12, with several at MV ≤ 3 | §1, §5 |
 | E7 | Early interaction | Targeted disruption at target, with cheap (MV ≤ 2) answers present | §1 |
@@ -274,7 +314,7 @@ Pass/fail checks for a finished list or a proposed change set. In a review, run 
 | E20 | Multiplayer scaling | Engine and payoff cards that fire once per four turns (attack-only, your-turn-only) each have a named reason; where a version that scales with 3 opponents fits the same role, it's preferred (V4) | §5 |
 | E21 | Rebuild | Goldfish a wipe at the deck's usual peak: it redeploys a working board within 1–2 turns from hand, recursion or cheap key pieces. Key engine pieces aren't all creatures, or they're protected or recurrable (V4) | §4 |
 | E22 | Multi-role | The commander covers ≥ 2 of card advantage, ramp and payoff, or the 99 does. Most non-land slots fill 2 roles or are the best in their one role (V4). Between two otherwise equal cards, the one that makes resources beats the one that only multiplies them (§4 build for being behind) | §5, §4 |
-| E23 | Hidden finish | Most wincons can win from hand the turn they're cast (haste, flash, instant, one-shot finishers) rather than sitting on the board for a turn cycle first. A board-based finish has protection or redundancy (V4) | §4 |
+| E23 | Win conversion | Trace a realistic line from available resources to lethal or another win, including the cost and conditions. Separate value generation from conversion and finishing. Most wincons can win from hand the turn they're cast (haste, flash, instant, one-shot finishers) rather than sitting on the board for a turn cycle first. A board-based finish has protection or redundancy (V4) | §4 |
 | E24 | Answer split | Targeted covers creatures and artifacts/enchantments, plus a couple of flexible answers, near §1a's shares after shifting for Mass coverage and the deck's own creatures (goad, creature count). Each permanent type that stops this deck's plan has at least 2 answers. Land answers are required only for Voltron decks or pods with problem lands; utility lands cover them without a spell slot (V5, §5 narrow answers) | §1a |
 | E25 | Color fit | Each answer comes from the deck's best color for that job. Every give-back catch-all has a named reason: no better on-color answer for that job (V5) | §1a, trap 17 |
 | E26 | Answer quality | Each Targeted card is cheap (MV ≤ 2) or has a named extra (a second target, a card back, an on-plan synergy, a static upside). None costs more than the threats it usually answers without such an extra (V5) | §1a |
@@ -297,13 +337,13 @@ Pass/fail checks for a finished list or a proposed change set. In a review, run 
 | Wins far faster than the pod | Power fit (E14) |
 | One wipe ends the game for this deck | Rebuild (E21) |
 | Engines trigger rarely; deck feels slow at a full table | Multiplayer scaling (E20) |
-| Gets attacked or answered first, the turn before it would win | Hidden finish (E23) |
+| Gets attacked or answered first, the turn before it would win | Win conversion (E23) |
 | An opponent's engine snowballs before this deck sets up | Timing fit (E27), early interaction (E7) |
 | Removal sits in hand because casting it costs the whole turn | Answer quality (E26), timing fit (E27) |
 | A permanent type sticks and nothing in the deck answers it | Answer split (E24), color fit (E25) |
 | Blockers or a lock stop the final attack | Timing fit (E27) |
 | Deck feels like two half-decks; the right half never shows up together | Archetype fit (E28), one direction (E3) |
-| Falls behind early and never catches up | Draw (E6), timing fit (E27), rebuild (E21), multipliers over the cap (E4) |
+| Falls behind early and never catches up | Draw (E6), timing fit (E27), rebuild (E21), excess multipliers (E4) |
 
 Goldfish before buying cards. Goldfishing also shows which opening hands to keep: mulligan hands with no draw (V1).
 
@@ -326,12 +366,30 @@ Use alongside E1–E28. Legality, agreed table rules, budget and user-protected 
 
 ### 8c. Evaluate marginal value and bottlenecks
 
+**Define success before choosing a metric.** Describe what the pilot wants to accomplish and preserve. Map materially different successful lines the archetype supports, including a fallback under disruption. Midrange may develop a threat, accelerate into a protected play or keep interaction available. For a deliberately linear plan, test its recovery without inventing a second strategy. State which lines a simulation misses. If combining overlapping lines, count each successful trial once.
+
+Classify each finding by its strongest evidence. State consequence, frequency if known and severity separately.
+
+| Finding | Evidence | Response |
+|---|---|---|
+| Observed gameplay failure | Pilot report or log | Check recurrence and cause. Apply workflow C’s pattern rule to playtest tuning. |
+| Demonstrated structural failure | Verified rule violation or no viable line for a required job in a relevant state | Show the violation or failed sequence. Correct hard violations first. |
+| Probabilistic risk | Measured shortfall against a justified need | Give assumptions, uncertainty, gameplay cost and fallback options. |
+| Theoretical weakness | Plausible failure with insufficient evidence | State what would confirm or disprove it. |
+| Optional optimization | Preference or potential gain without a demonstrated shortfall | Separate elective changes from necessary repairs. |
+
+A low frequency for one opening establishes only how often that opening occurs. Check whether other lines accomplish the same job before calling it a weakness.
+
 - Compare a card against a plausible replacement: setup cost, incremental mana, cards, damage or other win progress per relevant resource. Model repeated and nonlinear effects with legal ordered sequences, starting board, prerequisites, interaction assumptions and whether setup costs are excluded.
 - Evaluate opening development, functioning engine, behind/disrupted and closing turn. Distinguish floor, ceiling and realistic frequency; high ceiling is not automatically win-more. Track role compression without counting mutually exclusive modes as simultaneous benefits. Check which existing cards gain or lose value.
 - Rank problems by impact on the actual plan, frequency/evidence and severity rather than template deviation alone. Identify the limiting resource or dependency. Prefer consistency or resilience improvements without diluting critical fuel.
 - Value protection against total investment at risk: accumulated counters/resources, tax, tempo, cards and engine access. Compare protection types against the pod's threats and compatibility with the deck's own targeting, sacrifice, recursion and timing. Test commander removal and wipe scenarios; distinguish protection from recovery.
 
 ### 8d. Optimize packages and validate
+
+- Compare the unchanged list (first complete draft for a build), the smallest viable intervention and the full proposal under identical constraints. When the baseline violates a hard rule, show a compliance-only repair if feasible. Evaluate optional tuning against that alternative. Exclude noncompliant options from final recommendations.
+- For each extra swap, remove it from the proposal and ask what outcome gets worse. Treat inseparable changes as a unit and explain why. Compare the gain to cumulative losses across the deck, including alternative lines, resource reserves, recovery and late draws. Use the same scenarios and evidence for cards leaving and entering.
+- After validation, set the headline metric aside. Which list would you play under the pilot’s constraints, and what actual sequence or preserved capability explains the choice? Prefer the smaller compliant option when the extra benefit is unclear. If the current list is compliant and no change is justified, keep it and give a specific observation to track. If no compliant option is verified, identify the unresolved constraint.
 
 - Prefer same-role swaps, but allow a cross-role trade when it fixes a named bottleneck, the sacrificed role's remaining coverage is explicit and post-swap evals support it. Explain what is gained and lost; never silently cut a central engine or user-vouched card.
 - Establish currency, pricing basis (cheapest eligible printing or specified printing), source and freshness. Normalize names if cheapest-print pricing is required; do not mix displayed deck values and cheapest-print totals. Include quantities, cuts, adds, unknown prices and coverage. Net delta = additions − cuts; final value = baseline + net delta. Acquisition cost is separate. Unknown prices are not zero; incomplete totals cannot certify a cap. Respect a specified range, not just its upper bound.

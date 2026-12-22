@@ -19,14 +19,14 @@ Resolve installed skills by name, run their documented commands from their skill
 
 ## Workflow
 
-1. Establish the job and baseline deck state. Record actual observed failures separately from hypotheses.
+1. Establish the job and baseline deck state. Classify evidence and severity using evaluation.md. Define success and alternative lines before searching.
 2. Profile the existing role's enablers, events, shared prerequisites and failure states before searching. See dependency-analysis.md.
 3. If discovery is needed, derive search predicates from deck behavior and coverage gaps; follow discovery.md. Include underplayed and inexpensive fits. For a named candidate, proceed to screening.
 4. Screen full Oracle text, identity, legality, price, Game Changer status and unwanted interactions. Check candidate enablers and failure-state coverage before presenting it.
-5. Compare incremental benefit, effective cost, timing, decision richness and anti-synergies using evaluation.md.
+5. Apply evaluation.md equally to the incumbent and candidate, including timing, cost, decision richness and anti-synergies.
 6. If a swap is requested, find cuts with explicit opportunity costs; respect the ledger. Reevaluate cuts after all proposed adds. Do not force a swap.
-7. For proposed swaps, validate the entire resulting package per swaps.md; return evidence, before/after coverage, total value and unresolved checks. Stop at a small high-confidence set; allow no change.
+7. Use swaps.md to compare no change, minimal repair and larger packages. Validate the entire resulting package, then give the final gameplay judgment and return evidence, before/after coverage, total value and unresolved checks. Stop at a small high-confidence set; allow no change.
 
 ## Output
 
-Lead with the need and strongest proposals. Each cut → add includes reason, gained/lost roles and dependencies, price delta, and confidence. Show the key rejected alternatives and why, especially when they look attractive generically. Distinguish measured results, illustrative sequences and unknowns. Keep pending proposals distinct from accepted changes. For a deckbuilder handoff include the resulting list in memory/scratch only, updated ledger, role/count changes and remaining validation obligations.
+Lead with the decision and strongest gameplay reason, including when to keep the current list. Each cut → add includes reason, gained/lost roles and dependencies, price delta, and confidence. For each pair, explain changes to both functional coverage and game plan roles (Enabler, Payoff, Enhancer). Show the key rejected alternatives and why, especially when they look attractive generically. Distinguish measured results, illustrative sequences and unknowns. Keep pending proposals distinct from accepted changes. For a deckbuilder handoff include the resulting list in memory/scratch only, updated ledger, role/count changes and remaining validation obligations.

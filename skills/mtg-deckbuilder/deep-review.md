@@ -92,8 +92,7 @@ types that stop this deck's plan and how many answers each has. Check mutually e
 ```
 Your lens: the game plan. Read §4, §5, §6, and the block in <archetypes.md> for the
 archetype in context.md. Own E2, E3, E4, E5, E15, E20, E22, E28.
-Count enablers, payoffs and enhancers (multipliers that aren't the plan's payoffs
-count as enhancers). For E28, count each part the archetype block lists against its
+Apply §1 plan details and §7 coverage checks. Justify E4 against the commander and archetype, separating initiation from sustain and recovery. For E28, count each part the archetype block lists against its
 parts rule, check its floors, and its contention themes and weak points. List
 non-stacking effects with copy counts. Name any payoff groups in contention and any
 off-plan package, using the `exclusive` cards in archetype.json as evidence after
@@ -107,7 +106,7 @@ for a missing part, find adds with rk-mtg-edhrec `tag <slug> --colors <deck colo
 ```
 Your lens: you are the other three players. Read §4 (resilience, rebuild, build for
 being behind, hide the finish), §1a, the §7 symptom table, and the pod meta and
-bracket in context.md. Own E8, E14, E21, E23.
+bracket in context.md. Own E8, E14, E21, E23. For E23 trace a realistic win from available resources and check its timing and exposure to disruption.
 Play three archetypes that fit the bracket against this list: fast aggro or Voltron,
 control with wipes, and a value engine or combo deck. For each, say:
 - how it beats this deck, and on roughly which turn;
@@ -121,24 +120,24 @@ Test floor and ceiling after commander removal and after a wipe (§8c). Every fi
 
 1. Assemble one 28-row eval table: your E1, the lenses' rows, E13 pending. If a lens skipped an owned row, run it yourself.
 2. Resolve disputed tags. If one changes a count, recheck the rows that depend on it yourself.
-3. Dedupe problems across lenses and rank the top 3–5 as in B.6: impact first, then §6's most-common order. Agreement is supporting evidence, not a substitute for impact or frequency. Rank the actual bottleneck using §8c.
+3. Dedupe problems across lenses and rank supported findings as in B.6, allowing none: impact first, then §6's most-common order. Agreement is supporting evidence, not a substitute for impact or frequency. Rank the actual bottleneck using §8c.
 4. **Resolve conflicts** before building swaps:
    - A card any lens lists as "Central to the plan" (it multiplies or protects the commander's engine) is not cut, even if another lens names it; ask the user if you still think it should go.
    - A card one lens cuts and another counts on (e.g. a 5-drop that is one of two enchantment answers): keep it, or replace it with one card that fills both roles (§5).
    - Two lenses wanting the same slot: the higher-severity problem gets it.
    - An add that breaks another lens's eval (curve, colors, budget): drop it or find one that doesn't.
-5. Build swaps per B.7 using `rk-mtg-card-swap` (candidate discovery, full Oracle fit, beneficiary/cut conflicts, early combo screening): cut → add, reason, price delta. Prefer same-role swaps; a cross-role trade must meet §8d, even when both roles are near their targets. A cut from a role that is already under target needs a named eval reason (e.g. E17 for a hard-cast 6-drop) and is shown to the user as a conflict.
-6. Recount with `role_counts.py --cut … --add …` and put its before → after numbers in the swap set you hand the verifier.
+5. Apply §8c–d to the merged findings. Compare the unchanged deck, a minimal compliant option and any larger package. Build justified swaps per B.7 using `rk-mtg-card-swap` (candidate discovery, full Oracle fit, beneficiary/cut conflicts, early combo screening): cut → add, reason, price delta. Prefer same-role swaps; a cross-role trade must meet §8d, even when both roles are near their targets. A cut from a role that is already under target needs a named eval reason (e.g. E17 for a hard-cast 6-drop) and is shown to the user as a conflict.
+6. If keeping the baseline, mark E13 unchanged and proceed to verification. Otherwise recount with `role_counts.py --cut … --add …` and put its before → after numbers in the swap set you hand the verifier.
 
 Compare state coverage for the merged package. Reassess affected cards, save revised.csv and run scripts/quadrant_counts.py scores.csv --after revised.csv when scores are available. Pass both scorecards and the summary to the verifier. Include the trade-offs in the final report.
 
 ## 4. Verify
 
-Spawn one verifier with the packet paths, `principles.md`, and the proposed swap set:
+Spawn one verifier with the packet paths, `principles.md`, the alternatives considered, evidence for the decision and the proposed swap set.
 
 ```
 You check a proposed change set for a Commander deck. Read the packet in <packet dir>
-and <principles.md>. Apply these swaps: <cut → add list>.
+and <principles.md>. If the swap list is empty, check the baseline findings, unresolved constraints and rationale for keeping the list. Skip change-only checks. Otherwise apply <cut → add list>.
 - Check scored cards against both lists, verify the quadrant deltas and flag unsupported recovery assumptions.
 - Recount (E13) with <role_counts.py> --cut/--add, checking the tags it gives each
   added card against oracle text: every §1 role, the curve, the §3 land formula with its
@@ -150,6 +149,7 @@ and <principles.md>. Apply these swaps: <cut → add list>.
 - For every cut, read the card's oracle text against the commander's: flag any cut that
   multiplies or protects the commander's engine (pumps its power, adds counters, copies
   its triggers, protects it) unless the swap set names that interaction and the user's OK.
+Challenge the case for each extra swap or linked group. Flag a better opening that sacrifices another successful line without enough evidence, or options compared under different constraints.
 Check the effective costs, turn sequences, engine dependencies, bottleneck comparison and net price on a consistent basis (§8). Apply rk-mtg-card-swap's package gates: compare correlated failure coverage before/after, full-package anti-synergies and combos, and actual versus house-adjusted valuation. Flag missing checks. Flag unsupported simulation claims or incomplete budget coverage.
 Don't write any file. Return only discrepancies: what you expected, what the swap set
 claims, and the number. Return "No discrepancies" if there are none.
