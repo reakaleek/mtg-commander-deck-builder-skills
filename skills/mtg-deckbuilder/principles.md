@@ -366,12 +366,30 @@ Use alongside E1–E28. Legality, agreed table rules, budget and user-protected 
 
 ### 8c. Evaluate marginal value and bottlenecks
 
+**Define success before choosing a metric.** Describe what the pilot wants to accomplish and preserve. Map materially different successful lines the archetype supports, including a fallback under disruption. Midrange may develop a threat, accelerate into a protected play or keep interaction available. For a deliberately linear plan, test its recovery without inventing a second strategy. State which lines a simulation misses. If combining overlapping lines, count each successful trial once.
+
+Classify each finding by its strongest evidence. State consequence, frequency if known and severity separately.
+
+| Finding | Evidence | Response |
+|---|---|---|
+| Observed gameplay failure | Pilot report or log | Check recurrence and cause. Apply workflow C’s pattern rule to playtest tuning. |
+| Demonstrated structural failure | Verified rule violation or no viable line for a required job in a relevant state | Show the violation or failed sequence. Correct hard violations first. |
+| Probabilistic risk | Measured shortfall against a justified need | Give assumptions, uncertainty, gameplay cost and fallback options. |
+| Theoretical weakness | Plausible failure with insufficient evidence | State what would confirm or disprove it. |
+| Optional optimization | Preference or potential gain without a demonstrated shortfall | Separate elective changes from necessary repairs. |
+
+A low frequency for one opening establishes only how often that opening occurs. Check whether other lines accomplish the same job before calling it a weakness.
+
 - Compare a card against a plausible replacement: setup cost, incremental mana, cards, damage or other win progress per relevant resource. Model repeated and nonlinear effects with legal ordered sequences, starting board, prerequisites, interaction assumptions and whether setup costs are excluded.
 - Evaluate opening development, functioning engine, behind/disrupted and closing turn. Distinguish floor, ceiling and realistic frequency; high ceiling is not automatically win-more. Track role compression without counting mutually exclusive modes as simultaneous benefits. Check which existing cards gain or lose value.
 - Rank problems by impact on the actual plan, frequency/evidence and severity rather than template deviation alone. Identify the limiting resource or dependency. Prefer consistency or resilience improvements without diluting critical fuel.
 - Value protection against total investment at risk: accumulated counters/resources, tax, tempo, cards and engine access. Compare protection types against the pod's threats and compatibility with the deck's own targeting, sacrifice, recursion and timing. Test commander removal and wipe scenarios; distinguish protection from recovery.
 
 ### 8d. Optimize packages and validate
+
+- Compare the unchanged list (first complete draft for a build), the smallest viable intervention and the full proposal under identical constraints. When the baseline violates a hard rule, show a compliance-only repair if feasible. Evaluate optional tuning against that alternative. Exclude noncompliant options from final recommendations.
+- For each extra swap, remove it from the proposal and ask what outcome gets worse. Treat inseparable changes as a unit and explain why. Compare the gain to cumulative losses across the deck, including alternative lines, resource reserves, recovery and late draws. Use the same scenarios and evidence for cards leaving and entering.
+- After validation, set the headline metric aside. Which list would you play under the pilot’s constraints, and what actual sequence or preserved capability explains the choice? Prefer the smaller compliant option when the extra benefit is unclear. If the current list is compliant and no change is justified, keep it and give a specific observation to track. If no compliant option is verified, identify the unresolved constraint.
 
 - Prefer same-role swaps, but allow a cross-role trade when it fixes a named bottleneck, the sacrificed role's remaining coverage is explicit and post-swap evals support it. Explain what is gained and lost; never silently cut a central engine or user-vouched card.
 - Establish currency, pricing basis (cheapest eligible printing or specified printing), source and freshness. Normalize names if cheapest-print pricing is required; do not mix displayed deck values and cheapest-print totals. Include quantities, cuts, adds, unknown prices and coverage. Net delta = additions − cuts; final value = baseline + net delta. Acquisition cost is separate. Unknown prices are not zero; incomplete totals cannot certify a cap. Respect a specified range, not just its upper bound.
