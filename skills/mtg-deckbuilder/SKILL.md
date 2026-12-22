@@ -50,7 +50,7 @@ Plain `.txt` lists don't mark the commander, so always pass the commander name. 
 
 ## Functional roles and game plan roles
 
-In every build and review, tag each card along both dimensions using [principles §1](principles.md). Show functional coverage and game plan balance separately from the same `role_counts.py` result. Explain the commander's contribution, what starts the plan, and how the deck converts resources into wins. Recount both views for swaps (E4, E13).
+In every build and review, tag each card along both dimensions using [principles §1](principles.md). Show functional coverage and game plan balance separately from the same `role_counts.py` result. Explain the commander's contribution, what starts the plan, and how the deck converts resources into wins. Use §1 plan details and apply §7’s coverage check to each affected status. Recount both views and details for swaps (E4, E13, E23).
 
 ## Game states
 
@@ -64,7 +64,7 @@ Use `rk-mtg-card-swap` for targeted discovery, fit checks and swap packages in b
 
 1. Ask for the commander and the table constraints (above).
 2. **Define the plan** (principles §4): the archetype or a declared hybrid (archetypes.md), a log line, 2–3 steps, the commander's role, and the wincon(s). Confirm it with the user before filling slots.
-3. **Fill the skeleton by role** (§1) using EDHREC theme pages and the archetype's `tag` page, not the blended average deck (§6.1). Cover every part in the archetype's block. Prefer cards that fill two roles. Fill the plan as enablers > payoffs > enhancers. Use the card-swap discovery and dependency checks as the skeleton develops.
+3. **Fill the skeleton by role** (§1) using EDHREC theme pages and the archetype's `tag` page, not the blended average deck (§6.1). Cover every part in the archetype's block. Prefer cards that fill two roles. Adjust the plan mix to the commander and archetype (§4). Use the card-swap discovery and dependency checks as the skeleton develops.
 4. **Shape the curve** (§2) to the plan, and match ramp to the commander's MV (§5).
 5. **Lands** via the formula (§3): run `deck-stats`, compute avgMV and the cheap count, show the arithmetic, round up. Then build the mana base per §3a and size colors with §3b (show the arithmetic): colored sources (untapped for turn-1 plays), tapped-land budget, basics for every fetch effect.
 6. **Check constraints**: total price, Game Changer count, Spellbook combos against the combo rules, bracket estimate. Fix violations with justified swaps, preferring same-role changes.
