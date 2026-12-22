@@ -29,7 +29,12 @@ FUNCTIONAL_ROLES = (
     "Tokens", "Recursion", "Support", "Wincon",
 )
 GAME_PLAN_ROLES = ("Enabler", "Payoff", "Enhancer")
-TAGS = FUNCTIONAL_ROLES + GAME_PLAN_ROLES
+PLAN_DETAILS = {
+    "Enabler": ("Initiator", "Sustainer", "Recovery"),
+    "Payoff": ("Value", "Conversion", "Finisher"),
+}
+DETAIL_TAGS = tuple(tag for group in PLAN_DETAILS.values() for tag in group)
+TAGS = FUNCTIONAL_ROLES + GAME_PLAN_ROLES + DETAIL_TAGS
 MDFC_LAND = {"default": 0.38, "mythic": 0.74}
 # principles §3: lands = 31.42 + 3.13 × avgMV − 0.28 × cheap
 LAND_FORMULA = (31.42, 3.13, 0.28)
@@ -65,6 +70,8 @@ def row_from(cells: dict[str, str]) -> dict[str, Any] | None:
     primary = split_tags(cells.get("primary", ""))
     if not name or len(primary) != 1:
         raise ValueError("each row needs a card and exactly one primary role")
+    if primary[0] in DETAIL_TAGS:
+        raise ValueError(f"{name}: use plan details in Secondaries")
     qty_cell = cells.get("qty", "1").strip()
     if not qty_cell.isascii() or not qty_cell.isdecimal() or int(qty_cell) < 1:
         raise ValueError(f"{name}: invalid quantity {qty_cell!r}")
@@ -128,6 +135,7 @@ def parse_add(spec: str) -> dict[str, Any]:
 def summarize(rows: list[dict[str, Any]], mythic: set[str]) -> dict[str, Any]:
     primary: Counter[str] = Counter()
     any_tag: Counter[str] = Counter()
+    unspecified: Counter[str] = Counter()
     hits: Counter[str] = Counter()
     payoff_or_enhancer = 0
     cheap_targeted = 0
@@ -142,19 +150,25 @@ def summarize(rows: list[dict[str, Any]], mythic: set[str]) -> dict[str, Any]:
         qty = row["qty"]
         primary[row["primary"]] += qty
         tags = {row["primary"], *row["secondaries"]}
+        for role, details in PLAN_DETAILS.items():
+            if tags.intersection(details):
+                tags.add(role)
+            elif role in tags:
+                unspecified[role] += qty
         if tags & {"Payoff", "Enhancer"}:
             payoff_or_enhancer += qty
         for tag in tags:
             any_tag[tag] += qty
+        if "Targeted" in tags:
+            hits[row["hits"] or "unset"] += qty
+            # A utility land's MV does not price its activated ability.
+            if row["primary"] != "Land" and row["mv"] is not None and row["mv"] <= 2:
+                cheap_targeted += qty
         if row["primary"] == "Land":
             lands += qty
             continue
         if "Land" in row["secondaries"]:
             mdfcs.append(row["name"])
-        if row["primary"] == "Targeted":
-            hits[row["hits"] or "unset"] += qty
-            if row["mv"] is not None and row["mv"] <= 2:
-                cheap_targeted += qty
         if row["mv"] is None:
             no_mv.append(row["name"])
             continue
@@ -177,6 +191,8 @@ def summarize(rows: list[dict[str, Any]], mythic: set[str]) -> dict[str, Any]:
         "primary_or_secondary": dict(sorted(any_tag.items())),
         "functional_roles": {tag: any_tag[tag] for tag in FUNCTIONAL_ROLES},
         "game_plan_roles": {tag: any_tag[tag] for tag in GAME_PLAN_ROLES},
+        "plan_details": {tag: any_tag[tag] for tag in DETAIL_TAGS},
+        "unspecified_plan_roles": {role: unspecified[role] for role in PLAN_DETAILS},
         "payoff_or_enhancer": payoff_or_enhancer,
         "targeted_hits": dict(sorted(hits.items())),
         "targeted_mv_le_2": cheap_targeted,
@@ -195,7 +211,7 @@ def delta(before: dict[str, Any], after: dict[str, Any]) -> dict[str, Any]:
     out: dict[str, Any] = {}
     for key in (
         "primary", "primary_or_secondary", "functional_roles", "game_plan_roles",
-        "targeted_hits", "curve_nonland",
+        "targeted_hits", "curve_nonland", "plan_details", "unspecified_plan_roles",
     ):
         keys = set(before[key]) | set(after[key])
         changed = {k: after[key].get(k, 0) - before[key].get(k, 0) for k in sorted(keys)}
