@@ -6,6 +6,12 @@ Compare multiple plausible cuts (or explain why none is suitable). For each, che
 
 Reevaluate all cuts in the context of all additions: do not remove a major beneficiary of a proposed enabler or create a new correlated failure. Consider an excellent addition with no safe cut as a candidate for later.
 
+## Decide how much to change
+
+1. Compare keeping the deck, the smallest viable fix and the larger proposal under the same constraints and price basis. If the deck breaks a hard rule, separate a compliance-only repair from elective tuning. Identify any infeasible option and why.
+2. Remove each additional swap in turn. What concrete line or protection would be lost without it? Compare that benefit with cumulative losses, especially when several cuts consume the same resource or leave one fragile source. Evaluate linked swaps together when they only work as a unit. Explain the dependency.
+3. Validate surviving options below. Then set the headline statistic aside and explain which list you would play for this pilot. Name the strongest reason to keep the incumbent and the decisive trade-off. Prefer the smaller feasible change when the extra benefit is uncertain. Keep a compliant list unchanged if warranted and identify a specific playtest observation. Never endorse an unresolved hard violation.
+
 ## Package gates
 
 Apply pairs to a scratch list, preserving commander and count. Recheck exact names, identity, singleton, format legality, current Game Changer flags and official bracket requirements separately from house constraints; use documented helpers. Bracket estimate is evidence, not official adjudication. Check full package combos and Oracle interactions including mandatory loops; label unknowns. Recount affected roles, curve, land formula and relevant colored sources with deckbuilder helpers when available. Compare event/dependency concentration and failure-state coverage before/after, including risks introduced. Re-run affected evaluations and compare the diagnosed bottleneck.
