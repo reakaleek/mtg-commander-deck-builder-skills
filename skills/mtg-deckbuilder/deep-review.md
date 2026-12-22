@@ -92,8 +92,7 @@ types that stop this deck's plan and how many answers each has. Check mutually e
 ```
 Your lens: the game plan. Read §4, §5, §6, and the block in <archetypes.md> for the
 archetype in context.md. Own E2, E3, E4, E5, E15, E20, E22, E28.
-Count enablers, payoffs and enhancers (multipliers that aren't the plan's payoffs
-count as enhancers). For E28, count each part the archetype block lists against its
+Apply §1 plan details and §7 coverage checks. Justify E4 against the commander and archetype, separating initiation from sustain and recovery. For E28, count each part the archetype block lists against its
 parts rule, check its floors, and its contention themes and weak points. List
 non-stacking effects with copy counts. Name any payoff groups in contention and any
 off-plan package, using the `exclusive` cards in archetype.json as evidence after
@@ -107,7 +106,7 @@ for a missing part, find adds with rk-mtg-edhrec `tag <slug> --colors <deck colo
 ```
 Your lens: you are the other three players. Read §4 (resilience, rebuild, build for
 being behind, hide the finish), §1a, the §7 symptom table, and the pod meta and
-bracket in context.md. Own E8, E14, E21, E23.
+bracket in context.md. Own E8, E14, E21, E23. For E23 trace a realistic win from available resources and check its timing and exposure to disruption.
 Play three archetypes that fit the bracket against this list: fast aggro or Voltron,
 control with wipes, and a value engine or combo deck. For each, say:
 - how it beats this deck, and on roughly which turn;
