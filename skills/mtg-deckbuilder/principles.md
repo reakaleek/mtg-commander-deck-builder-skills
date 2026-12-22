@@ -27,9 +27,9 @@ All targets are starting points for an untested deck. Once the user has played i
 
 - These total 108 on purpose. Cards that fill two roles are what make it fit. An MDFC or channel land counts **fully** in both its land role and its spell role (V2).
 - A modal card (Cyclonic Rift, Vandalblast) goes in **one** bucket, chosen by how you normally cast it. Don't count it twice (V2).
-- Tags (one primary, plus optional secondaries): `Land` `Ramp` `Draw` `Selection` `Targeted` `Mass` `Protection` `Enabler` `Payoff` `Enhancer` `Wincon`.
+- Functional tags (one primary, plus optional secondaries) are `Land` `Ramp` `Draw` `Selection` `Targeted` `Mass` `Protection` `Tokens` `Recursion` `Support` `Wincon`. Use `Support` for a job outside these categories and name the job in the explanation.
   `Selection` (looting, cantrips, tutors, self-mill outside graveyard decks) is tracked but never counts toward Draw. V3 counts it more broadly; V2's strict definition keeps real draw from being overstated.
-- Plan tags (V1): **Enabler** is the action the plan feeds on (the instant you cast, the card that makes two goblins). **Payoff** rewards it ("whenever you cast…, draw"; "goblins get +1/+1"). **Enhancer** multiplies it ("double it", "deal 3 instead"). A big spell that scales with the theme is still a payoff.
+- Game plan tags (V1): **Enabler** is the action the plan feeds on (the instant you cast, the card that makes two goblins). **Payoff** rewards it ("whenever you cast…, draw"; "goblins get +1/+1"). **Enhancer** multiplies it ("double it", "deal 3 instead"). A big spell that scales with the theme is still a payoff.
 - Targeted disruption should include cheap answers (MV ≤ 2, ideally 1) that slow a threat before it snowballs, not only answers for when you are about to die. Treat removal as slowing opponents down, not stopping them. The best turns develop your board and remove something in the same turn (V1).
 - Protection has no target number; no source gives one. It is capped by the redundancy rule in §5.
 - **Why these counts** (V2, hypergeometric): 10 ramp is 54% to have one in the opening 7 and 63% by turn 2; 12 is 70.4% by turn 2. Reliably having 2-MV ramp on turn 2 takes 14–15. The same 70.4% is why Targeted is 12: the point is having one in hand when it's needed, so a card that hits several permanent types still counts once.
@@ -37,6 +37,26 @@ All targets are starting points for an untested deck. Once the user has played i
 - **Draw borderline cases** (V2): Sylvan Library counts only if you will pay life with it. Mindstone and Sensei's Divining Top only replace themselves, so they don't count. The lower your card quality or the more specific pieces the plan needs, the more draw it needs. Run 15 if you can; draw makes up for being short in other roles.
 - **Mass vs. Targeted** (V2): it's Mass if after casting it you are at card parity or better against **each** opponent (Grasp of Fate-style one-per-opponent counts). It's Targeted if any opponent comes out a card ahead. Fogs, Teferi's Protection-style effects, and static taxes or "enters tapped" pieces are Mass because they disrupt a whole turn. A deck heavy in Mass explains why opponents dislike playing against it.
 - Tag by hand rather than trusting an auto-tagger; sorting cards yourself shows how the deck works and which cards fill two roles (V2).
+
+### Two views of the same cards
+
+For each card, ask what job it does and how it advances the declared plan (§4). Keep the existing tag table. Put its main functional job in `Primary` and any other functions and applicable game plan roles in `Secondaries`. Leave game plan tags off generic utility. Keep protection and recursion that preserve the engine in Enabler coverage, but distinguish them from cards that start the plan on an empty board.
+
+For a deck that makes tokens and attacks with them, the tags might look like this.
+
+| Qty | Card | Primary | Secondaries | MV | Hits |
+|---|---|---|---|---|---|
+| 1 | Saproling Migration | Tokens | Enabler | 2 | |
+| 1 | Skullclamp | Draw | Payoff | 1 | |
+| 1 | Beastmaster Ascension | Wincon | Payoff | 3 | |
+| 1 | Parallel Lives | Support | Enhancer | 4 | |
+| 1 | Forest | Land | | | |
+
+Here Skullclamp converts expendable bodies into cards, Ascension turns attacks into lethal pressure, and Parallel Lives increases token production. In a deck without expendable creatures, reassess Skullclamp's payoff tag. Award multiple plan tags only for distinct contributions and explain each.
+
+Use `role_counts.py` for both views. `functional_roles` and `game_plan_roles` count copies across primary and secondary tags, including older tables with plan tags in Primary. Each copy counts once per applicable tag. Never sum columns to estimate deck size. For E4 use `payoff_or_enhancer` to count the union once. Discuss the commander's role separately from library counts.
+
+Report both balances and the bottleneck. Which enablers work from behind? Which payoffs produce more resources and which close the game? Identify shared dependencies, including multiple tutors that rely on the same finisher. Apply §4's commander and archetype exceptions before recommending changes. The counts alone cannot establish that the engine works.
 
 ## 1a. Disruption package (V5)
 
@@ -255,7 +275,7 @@ Pass/fail checks for a finished list or a proposed change set. In a review, run 
 | E1 | Constraints | Budget, Game Changer count, combo rules and bracket all within table rules | same-role swap (§5) |
 | E2 | Plan | Log line names one finisher type; ≤3 steps; step 1 is useful alone | §4 |
 | E3 | One direction | No two payoff groups in contention; no off-plan side packages | §4, trap 3 |
-| E4 | Enablers | Enablers ≥ 25 and > payoffs + enhancers; enhancers, including multipliers that aren't the plan's payoffs, ≤ best 4–5 (§4 build for being behind) | §4 |
+| E4 | Game plan balance | Enablers ≥ 25 and > copies with either Payoff or Enhancer (§1, count overlap once); enhancers, including multipliers that aren't the plan's payoffs, ≤ best 4–5 (§4 build for being behind) | §4 |
 | E5 | Non-stacking | Every effect whose second copy is dead has ≤5 copies (≤3 with self-mill + recursion) | §5 |
 | E6 | Draw | Card advantage ≥ 12, with several at MV ≤ 3 | §1, §5 |
 | E7 | Early interaction | Targeted disruption at target, with cheap (MV ≤ 2) answers present | §1 |

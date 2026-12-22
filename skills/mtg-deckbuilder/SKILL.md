@@ -48,6 +48,10 @@ Apply in order: (1) format legality, agreed hard constraints and write permissio
 
 Plain `.txt` lists don't mark the commander, so always pass the commander name. If a helper is unavailable, use only its documented fallback if any; otherwise disclose missing evidence and mark affected checks unknown. Continue provisionally when possible; do not certify an unverified hard constraint.
 
+## Functional roles and game plan roles
+
+In every build and review, tag each card along both dimensions using [principles §1](principles.md). Show functional coverage and game plan balance separately from the same `role_counts.py` result. Explain the commander's contribution, what starts the plan, and how the deck converts resources into wins. Recount both views for swaps (E4, E13).
+
 ## Game states
 
 Use [quadrant-theory.md](quadrant-theory.md) for a brief assessment in A.2 and B.5. Include commander independence and the empty-board test. For a requested quadrant scorecard, use the full method with the verified list and Oracle text. A scorecard alone does not require the deep-review fan-out.
@@ -65,7 +69,7 @@ Use `rk-mtg-card-swap` for targeted discovery, fit checks and swap packages in b
 5. **Lands** via the formula (§3): run `deck-stats`, compute avgMV and the cheap count, show the arithmetic, round up. Then build the mana base per §3a and size colors with §3b (show the arithmetic): colored sources (untapped for turn-1 plays), tapped-land budget, basics for every fetch effect.
 6. **Check constraints**: total price, Game Changer count, Spellbook combos against the combo rules, bracket estimate. Fix violations with justified swaps, preferring same-role changes.
 7. **Run the evals** (§7) on the draft and address failures with justified swaps or document heuristic exceptions. Offer an `rk-mtg-goldfish` mana check before the user buys anything.
-8. Show the list grouped by role, with counts vs. targets. After the user's OK, write an Archidekt-importable list (`1 Card Name` lines only) to `~/mtg/<deck>.txt` via `rk-mtg-scryfall write-deck`.
+8. Show the list grouped by primary function, with counts vs. targets. After the user's OK, write an Archidekt-importable list (`1 Card Name` lines only) to `~/mtg/<deck>.txt` via `rk-mtg-scryfall write-deck`.
 
 ## B. REVIEW / CUTS
 

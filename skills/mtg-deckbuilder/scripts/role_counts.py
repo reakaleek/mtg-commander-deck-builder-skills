@@ -24,10 +24,12 @@ from collections import Counter
 from pathlib import Path
 from typing import Any
 
-TAGS = (
+FUNCTIONAL_ROLES = (
     "Land", "Ramp", "Draw", "Selection", "Targeted", "Mass", "Protection",
-    "Enabler", "Payoff", "Enhancer", "Wincon",
+    "Tokens", "Recursion", "Support", "Wincon",
 )
+GAME_PLAN_ROLES = ("Enabler", "Payoff", "Enhancer")
+TAGS = FUNCTIONAL_ROLES + GAME_PLAN_ROLES
 MDFC_LAND = {"default": 0.38, "mythic": 0.74}
 # principles §3: lands = 31.42 + 3.13 × avgMV − 0.28 × cheap
 LAND_FORMULA = (31.42, 3.13, 0.28)
@@ -127,6 +129,7 @@ def summarize(rows: list[dict[str, Any]], mythic: set[str]) -> dict[str, Any]:
     primary: Counter[str] = Counter()
     any_tag: Counter[str] = Counter()
     hits: Counter[str] = Counter()
+    payoff_or_enhancer = 0
     cheap_targeted = 0
     cheap_mana_draw = 0
     curve: Counter[str] = Counter()
@@ -138,7 +141,10 @@ def summarize(rows: list[dict[str, Any]], mythic: set[str]) -> dict[str, Any]:
     for row in rows:
         qty = row["qty"]
         primary[row["primary"]] += qty
-        for tag in {row["primary"], *row["secondaries"]}:
+        tags = {row["primary"], *row["secondaries"]}
+        if tags & {"Payoff", "Enhancer"}:
+            payoff_or_enhancer += qty
+        for tag in tags:
             any_tag[tag] += qty
         if row["primary"] == "Land":
             lands += qty
@@ -156,7 +162,7 @@ def summarize(rows: list[dict[str, Any]], mythic: set[str]) -> dict[str, Any]:
         if "Land" not in row["secondaries"]:
             mv_total += row["mv"] * qty
             mv_cards += qty
-            if row["mv"] <= 2 and {"Ramp", "Draw"} & {row["primary"], *row["secondaries"]}:
+            if row["mv"] <= 2 and {"Ramp", "Draw"} & tags:
                 cheap_mana_draw += qty
     mdfc_credit = sum(MDFC_LAND["mythic" if front(n) in mythic else "default"] for n in mdfcs)
     avg_mv = mv_total / mv_cards if mv_cards else None
@@ -169,6 +175,9 @@ def summarize(rows: list[dict[str, Any]], mythic: set[str]) -> dict[str, Any]:
         "cards": sum(r["qty"] for r in rows),
         "primary": dict(sorted(primary.items())),
         "primary_or_secondary": dict(sorted(any_tag.items())),
+        "functional_roles": {tag: any_tag[tag] for tag in FUNCTIONAL_ROLES},
+        "game_plan_roles": {tag: any_tag[tag] for tag in GAME_PLAN_ROLES},
+        "payoff_or_enhancer": payoff_or_enhancer,
         "targeted_hits": dict(sorted(hits.items())),
         "targeted_mv_le_2": cheap_targeted,
         "curve_nonland": {k: curve.get(k, 0) for k in ("0", "1", "2", "3", "4", "5", "6+")},
@@ -184,11 +193,17 @@ def summarize(rows: list[dict[str, Any]], mythic: set[str]) -> dict[str, Any]:
 
 def delta(before: dict[str, Any], after: dict[str, Any]) -> dict[str, Any]:
     out: dict[str, Any] = {}
-    for key in ("primary", "primary_or_secondary", "targeted_hits", "curve_nonland"):
+    for key in (
+        "primary", "primary_or_secondary", "functional_roles", "game_plan_roles",
+        "targeted_hits", "curve_nonland",
+    ):
         keys = set(before[key]) | set(after[key])
         changed = {k: after[key].get(k, 0) - before[key].get(k, 0) for k in sorted(keys)}
         out[key] = {k: v for k, v in changed.items() if v}
-    for key in ("lands", "land_total_with_mdfc_credit", "targeted_mv_le_2", "cheap_mana_draw_mv_le_2"):
+    for key in (
+        "lands", "land_total_with_mdfc_credit", "targeted_mv_le_2",
+        "cheap_mana_draw_mv_le_2", "payoff_or_enhancer",
+    ):
         if after[key] != before[key]:
             out[key] = round(after[key] - before[key], 2)
     if before["land_formula"] and after["land_formula"] and before["land_formula"] != after["land_formula"]:
