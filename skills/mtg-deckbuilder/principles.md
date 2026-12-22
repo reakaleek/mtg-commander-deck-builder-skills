@@ -58,6 +58,14 @@ Use `role_counts.py` for both views. `functional_roles` and `game_plan_roles` co
 
 Report both balances and the bottleneck. Which enablers work from behind? Which payoffs produce more resources and which close the game? Identify shared dependencies, including multiple tutors that rely on the same finisher. Apply §4's commander and archetype exceptions before recommending changes. The counts alone cannot establish that the engine works.
 
+### When can the deck perform each job?
+
+Cards that fill the same functional role can serve different purposes in the game plan. For each important job, ask **what has to be true before this card can do it?** Check which cards help establish the plan, which reward or amplify it once it is running, and which still work when rebuilding. Several cards can fail together if they all need the same resource. Keep these conditions separate from the tags. A card that works on an empty board earns an Enabler tag only if it actually enables the declared plan.
+
+**Draw** is a useful test. A spell that draws two cards on resolution can find the first token maker after a wipe. An engine that draws whenever a token enters rewards you for already having a way to make tokens. Both count as Draw. Replacing the spell with the engine can raise the number of cards you draw on a strong turn while leaving fewer ways to restart.
+
+**Removal** works the same way. A fight spell and a spell that destroys a target creature can both count as Targeted. If you have no creature of your own, only the latter can answer an opposing threat. Check whether the remaining answers cover that situation before making the swap.
+
 ## 1a. Disruption package (V5)
 
 - **Count by speed.** §1's 12 Targeted + 6 Mass fits a midrange bracket-3 deck. A deck that needs more time to win runs more (14–15; grindy control 20+). Aggro can run fewer, never zero. A Mass-heavy deck can trade Targeted slots for Mass (e.g. 10 + 8).
